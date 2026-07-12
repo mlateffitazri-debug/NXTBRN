@@ -47,22 +47,6 @@ h6 {
 }
 
 /* Ambient background motion */
-.anim-orb {
-  background: var(--color-accent);
-  filter: blur(90px);
-  will-change: transform;
-}
-
-.anim-orb-a {
-  opacity: 0.16;
-  animation: orb-drift-a 26s ease-in-out infinite alternate;
-}
-
-.anim-orb-b {
-  opacity: 0.08;
-  animation: orb-drift-b 34s ease-in-out infinite alternate;
-}
-
 .anim-piece {
   opacity: 0.05;
   will-change: transform;
@@ -78,24 +62,6 @@ h6 {
 
 .anim-piece-c {
   animation: piece-float-c 25s ease-in-out infinite alternate;
-}
-
-@keyframes orb-drift-a {
-  from {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  to {
-    transform: translate3d(-8rem, 6rem, 0) scale(1.25);
-  }
-}
-
-@keyframes orb-drift-b {
-  from {
-    transform: translate3d(0, 0, 0) scale(1.15);
-  }
-  to {
-    transform: translate3d(7rem, -4rem, 0) scale(0.9);
-  }
 }
 
 @keyframes piece-float-a {
@@ -122,6 +88,88 @@ h6 {
   }
   to {
     transform: translate3d(3rem, -2rem, 0) rotate(12deg);
+  }
+}
+
+/* Site-wide roaming orbs */
+.orb {
+  position: absolute;
+  border-radius: 9999px;
+  background: var(--color-accent);
+  filter: blur(110px);
+  will-change: transform;
+}
+
+.orb-1 {
+  top: -12%;
+  right: -10%;
+  height: 36rem;
+  width: 36rem;
+  opacity: 0.13;
+  animation: orb-roam-1 52s ease-in-out infinite;
+}
+
+.orb-2 {
+  bottom: -18%;
+  left: -12%;
+  height: 30rem;
+  width: 30rem;
+  opacity: 0.09;
+  animation: orb-roam-2 64s ease-in-out infinite;
+}
+
+.orb-3 {
+  top: 38%;
+  left: 42%;
+  height: 22rem;
+  width: 22rem;
+  opacity: 0.06;
+  background: #ffffff;
+  animation: orb-roam-3 76s ease-in-out infinite;
+}
+
+@keyframes orb-roam-1 {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(-38vw, 34vh, 0) scale(1.2);
+  }
+  66% {
+    transform: translate3d(-12vw, 62vh, 0) scale(0.9);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes orb-roam-2 {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  30% {
+    transform: translate3d(34vw, -30vh, 0) scale(1.15);
+  }
+  65% {
+    transform: translate3d(56vw, -8vh, 0) scale(0.95);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes orb-roam-3 {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  40% {
+    transform: translate3d(-26vw, -24vh, 0) scale(1.3);
+  }
+  70% {
+    transform: translate3d(18vw, 14vh, 0) scale(0.85);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 
@@ -179,7 +227,6 @@ h6 {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .anim-orb,
   .anim-piece {
     animation: none;
   }
@@ -195,5 +242,9 @@ h6 {
     transition: none;
     opacity: 1;
     transform: none;
+  }
+
+  .orb {
+    animation: none;
   }
 }

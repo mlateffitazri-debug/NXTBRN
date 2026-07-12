@@ -26,11 +26,7 @@ function Piece({
 export function AnimatedBackground() {
   return (
     <div className="anim-bg pointer-events-none absolute inset-0 overflow-hidden">
-      {/* Glow orbs */}
-      <div className="anim-orb anim-orb-a absolute -right-40 -top-40 h-[34rem] w-[34rem] rounded-full" />
-      <div className="anim-orb anim-orb-b absolute -left-56 top-1/3 h-[28rem] w-[28rem] rounded-full" />
-
-      {/* Drifting puzzle pieces */}
+      {/* Drifting puzzle pieces (glow orbs live in the global OrbBackground) */}
       <Piece className="anim-piece anim-piece-a absolute right-[12%] top-[18%] h-24 w-24 text-accent" />
       <Piece className="anim-piece anim-piece-b absolute right-[28%] top-[58%] h-16 w-16 text-paper" />
       <Piece className="anim-piece anim-piece-c absolute left-[6%] top-[68%] h-20 w-20 text-accent" />
