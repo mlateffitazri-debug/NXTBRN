@@ -93,6 +93,7 @@ export default function ProductsPage() {
           {PRODUCTS.map((product) => (
             <div
               key={product.name}
+              data-reveal
               className="overflow-hidden rounded-3xl border border-line bg-surface"
             >
               {product.image && (
@@ -134,11 +135,13 @@ export default function ProductsPage() {
 
       <section className="py-24">
         <Container>
-          <Eyebrow>Coming Soon</Eyebrow>
-          <h2 className="max-w-xl text-3xl font-bold leading-tight tracking-tight md:text-4xl">
-            More products in the pipeline.
-          </h2>
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div data-reveal>
+            <Eyebrow>Coming Soon</Eyebrow>
+            <h2 className="max-w-xl text-3xl font-bold leading-tight tracking-tight md:text-4xl">
+              More products in the pipeline.
+            </h2>
+          </div>
+          <div data-reveal-stagger className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {COMING_SOON.map((category) => (
               <Card key={category} className="flex items-center justify-between">
                 <span className="font-medium">{category}</span>

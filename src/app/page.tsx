@@ -155,13 +155,13 @@ export default function Home() {
       {/* Short Introduction */}
       <section className="border-b border-line py-24">
         <Container className="grid gap-10 md:grid-cols-[1fr_1.4fr] md:gap-16">
-          <div>
+          <div data-reveal>
             <Eyebrow>Who We Are</Eyebrow>
             <h2 className="text-3xl font-bold leading-tight tracking-tight md:text-4xl">
               From Ideas to Intelligent Digital Products
             </h2>
           </div>
-          <p className="text-lg leading-relaxed text-muted">
+          <p data-reveal className="text-lg leading-relaxed text-muted">
             NXTBRN Digital helps entrepreneurs, startups and businesses turn
             ideas into practical digital solutions. We combine product
             strategy, thoughtful design, modern technology and artificial
@@ -174,11 +174,13 @@ export default function Home() {
       {/* Focus areas */}
       <section className="border-b border-line py-24">
         <Container>
-          <Eyebrow>What We Build</Eyebrow>
-          <h2 className="max-w-2xl text-3xl font-bold leading-tight tracking-tight md:text-4xl">
-            End-to-end product development, from idea to launch.
-          </h2>
-          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div data-reveal>
+            <Eyebrow>What We Build</Eyebrow>
+            <h2 className="max-w-2xl text-3xl font-bold leading-tight tracking-tight md:text-4xl">
+              End-to-end product development, from idea to launch.
+            </h2>
+          </div>
+          <div data-reveal-stagger className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {FOCUS_AREAS.map(({ icon: Icon, title, description }) => (
               <Card key={title}>
                 <Icon className="h-8 w-8 text-accent" strokeWidth={1.5} />
@@ -189,7 +191,7 @@ export default function Home() {
               </Card>
             ))}
           </div>
-          <div className="mt-10">
+          <div data-reveal className="mt-10">
             <Link
               href="/services"
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline"
@@ -204,7 +206,7 @@ export default function Home() {
       {/* Featured products */}
       <section className="border-b border-line py-24">
         <Container>
-          <div className="flex flex-wrap items-end justify-between gap-6">
+          <div data-reveal className="flex flex-wrap items-end justify-between gap-6">
             <div>
               <Eyebrow>Products Built by NXTBRN</Eyebrow>
               <h2 className="max-w-xl text-3xl font-bold leading-tight tracking-tight md:text-4xl">
@@ -219,7 +221,7 @@ export default function Home() {
               <ArrowUpRight className="h-4 w-4" />
             </Link>
           </div>
-          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div data-reveal-stagger className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {PRODUCTS.map((product) => (
               <Card key={product.name} className="flex flex-col justify-between">
                 <div>
@@ -241,11 +243,13 @@ export default function Home() {
       {/* Why NXTBRN */}
       <section className="border-b border-line py-24">
         <Container>
-          <Eyebrow>Why Choose NXTBRN Digital</Eyebrow>
-          <h2 className="max-w-2xl text-3xl font-bold leading-tight tracking-tight md:text-4xl">
-            Built for ambitious ideas that need to become real products.
-          </h2>
-          <div className="mt-14 grid gap-x-10 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+          <div data-reveal>
+            <Eyebrow>Why Choose NXTBRN Digital</Eyebrow>
+            <h2 className="max-w-2xl text-3xl font-bold leading-tight tracking-tight md:text-4xl">
+              Built for ambitious ideas that need to become real products.
+            </h2>
+          </div>
+          <div data-reveal-stagger className="mt-14 grid gap-x-10 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
             {WHY_NXTBRN.map(({ icon: Icon, title, description }) => (
               <div key={title}>
                 <Icon className="h-6 w-6 text-accent" strokeWidth={1.5} />
@@ -263,13 +267,13 @@ export default function Home() {
       <section className="border-b border-line py-24">
         <Container>
           <div className="grid gap-10 md:grid-cols-[1fr_1.4fr] md:gap-16">
-            <div>
+            <div data-reveal>
               <Eyebrow>Our Process</Eyebrow>
               <h2 className="text-3xl font-bold leading-tight tracking-tight md:text-4xl">
                 A clear path from idea to production.
               </h2>
             </div>
-            <div className="grid grid-cols-2 gap-x-8 gap-y-6 sm:grid-cols-3">
+            <div data-reveal-stagger className="grid grid-cols-2 gap-x-8 gap-y-6 sm:grid-cols-3">
               {PROCESS_STEPS.map((step, i) => (
                 <div key={step} className="flex items-baseline gap-3">
                   <span className="font-heading text-sm font-semibold text-accent">
@@ -285,7 +289,10 @@ export default function Home() {
 
       {/* Final CTA */}
       <section className="py-28">
-        <Container className="flex flex-col items-start gap-8 rounded-3xl border border-line bg-surface p-10 md:flex-row md:items-center md:justify-between md:p-16">
+        <Container
+          data-reveal
+          className="flex flex-col items-start gap-8 rounded-3xl border border-line bg-surface p-10 md:flex-row md:items-center md:justify-between md:p-16"
+        >
           <div>
             <h2 className="max-w-xl text-3xl font-bold leading-tight tracking-tight md:text-4xl">
               Have an Idea Worth Building?

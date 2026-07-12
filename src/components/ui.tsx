@@ -4,12 +4,13 @@ import type { ReactNode } from "react";
 export function Container({
   className = "",
   children,
+  ...rest
 }: {
   className?: string;
   children: ReactNode;
-}) {
+} & React.HTMLAttributes<HTMLDivElement>) {
   return (
-    <div className={`mx-auto w-full max-w-6xl px-6 md:px-10 ${className}`}>
+    <div className={`mx-auto w-full max-w-6xl px-6 md:px-10 ${className}`} {...rest}>
       {children}
     </div>
   );
@@ -61,13 +62,15 @@ export function Button({
 export function Card({
   className = "",
   children,
+  ...rest
 }: {
   className?: string;
   children: ReactNode;
-}) {
+} & React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
       className={`rounded-2xl border border-line bg-surface p-8 transition-colors duration-200 hover:border-accent/40 ${className}`}
+      {...rest}
     >
       {children}
     </div>
@@ -85,11 +88,13 @@ export function PageHero({
 }) {
   return (
     <section className="border-b border-line pt-32 pb-16 md:pt-40 md:pb-20">
-      <Container>
-        <Eyebrow>{eyebrow}</Eyebrow>
-        <h1 className="max-w-3xl text-4xl font-bold leading-[1.1] tracking-tight md:text-6xl">
-          {title}
-        </h1>
+      <Container data-reveal-stagger>
+        <div>
+          <Eyebrow>{eyebrow}</Eyebrow>
+          <h1 className="max-w-3xl text-4xl font-bold leading-[1.1] tracking-tight md:text-6xl">
+            {title}
+          </h1>
+        </div>
         {description && (
           <p className="mt-6 max-w-2xl text-lg text-muted">{description}</p>
         )}

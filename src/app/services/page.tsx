@@ -191,7 +191,7 @@ export default function ServicesPage() {
                 id={service.id}
                 className="grid scroll-mt-28 gap-10 border-b border-line pb-20 last:border-none last:pb-0 md:grid-cols-[1fr_1.4fr]"
               >
-                <div>
+                <div data-reveal>
                   <span className="font-heading text-sm font-semibold text-accent">
                     {service.letter}
                   </span>
@@ -204,7 +204,7 @@ export default function ServicesPage() {
                   </p>
                 </div>
 
-                <div className="grid gap-8 sm:grid-cols-2">
+                <div data-reveal-stagger className="grid gap-8 sm:grid-cols-2">
                   <div>
                     <Eyebrow>Examples</Eyebrow>
                     <ul className="space-y-2.5">

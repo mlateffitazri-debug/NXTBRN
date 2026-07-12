@@ -82,7 +82,10 @@ export default function AboutPage() {
       />
 
       <section className="border-b border-line py-24">
-        <Container className="max-w-3xl space-y-6 text-lg leading-relaxed text-muted">
+        <Container
+          data-reveal-stagger
+          className="max-w-3xl space-y-6 text-lg leading-relaxed text-muted"
+        >
           <p>
             We work with entrepreneurs, startups, SMEs and organisations to
             plan, design and develop digital products from idea through to
@@ -105,7 +108,7 @@ export default function AboutPage() {
       {/* Meaning of NXTBRN */}
       <section className="border-b border-line py-24">
         <Container className="grid gap-14 md:grid-cols-2 md:items-center">
-          <div>
+          <div data-reveal>
             <Eyebrow>The Meaning Behind NXTBRN</Eyebrow>
             <h2 className="text-3xl font-bold leading-tight tracking-tight md:text-4xl">
               Next Brain
@@ -139,7 +142,10 @@ export default function AboutPage() {
               identity.
             </p>
           </div>
-          <div className="flex items-center justify-center rounded-3xl border border-line bg-surface p-10 sm:p-16">
+          <div
+            data-reveal
+            className="flex items-center justify-center rounded-3xl border border-line bg-surface p-10 sm:p-16"
+          >
             <LogoMark className="h-32 w-32 sm:h-48 sm:w-48" />
           </div>
         </Container>
@@ -148,7 +154,7 @@ export default function AboutPage() {
       {/* Vision & Mission */}
       <section className="border-b border-line py-24">
         <Container className="grid gap-14 md:grid-cols-2">
-          <div>
+          <div data-reveal>
             <Eyebrow>Our Vision</Eyebrow>
             <TargetIcon className="mt-4 h-8 w-8 text-accent" strokeWidth={1.5} />
             <p className="mt-6 text-2xl font-semibold leading-snug tracking-tight">
@@ -156,7 +162,7 @@ export default function AboutPage() {
               intelligent technology with meaningful impact.
             </p>
           </div>
-          <div>
+          <div data-reveal>
             <Eyebrow>Our Mission</Eyebrow>
             <Rocket className="mt-4 h-8 w-8 text-accent" strokeWidth={1.5} />
             <ul className="mt-6 space-y-5">
@@ -178,11 +184,13 @@ export default function AboutPage() {
       {/* Core values */}
       <section className="py-24">
         <Container>
-          <Eyebrow>Core Values</Eyebrow>
-          <h2 className="max-w-2xl text-3xl font-bold leading-tight tracking-tight md:text-4xl">
-            What guides how we build.
-          </h2>
-          <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div data-reveal>
+            <Eyebrow>Core Values</Eyebrow>
+            <h2 className="max-w-2xl text-3xl font-bold leading-tight tracking-tight md:text-4xl">
+              What guides how we build.
+            </h2>
+          </div>
+          <div data-reveal-stagger className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {VALUES.map((value) => (
               <Card key={value.title}>
                 <Zap className="h-6 w-6 text-accent" strokeWidth={1.5} />

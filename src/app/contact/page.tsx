@@ -20,7 +20,7 @@ export default function ContactPage() {
 
       <section className="py-24">
         <Container className="grid gap-16 md:grid-cols-[1fr_1.6fr]">
-          <div>
+          <div data-reveal>
             <Eyebrow>Contact Details</Eyebrow>
             <div className="space-y-6">
               <div className="flex items-start gap-3">
@@ -40,7 +40,7 @@ export default function ContactPage() {
             </div>
           </div>
 
-          <div>
+          <div data-reveal>
             <ContactForm />
           </div>
         </Container>
