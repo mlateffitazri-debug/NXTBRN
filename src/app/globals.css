@@ -1,0 +1,179 @@
+@import "tailwindcss";
+
+:root {
+  --color-ink: #0d0d0d;
+  --color-surface: #161616;
+  --color-surface-2: #1e1e1e;
+  --color-paper: #ffffff;
+  --color-accent: #e6ff00;
+  --color-muted: #9aa1ac;
+  --color-line: rgba(255, 255, 255, 0.1);
+}
+
+@theme inline {
+  --color-ink: var(--color-ink);
+  --color-surface: var(--color-surface);
+  --color-surface-2: var(--color-surface-2);
+  --color-paper: var(--color-paper);
+  --color-accent: var(--color-accent);
+  --color-muted: var(--color-muted);
+  --color-line: var(--color-line);
+  --font-heading: var(--font-poppins);
+  --font-body: var(--font-inter);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-family: var(--font-body), Arial, Helvetica, sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading), Arial, Helvetica, sans-serif;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-ink);
+}
+
+/* Ambient background motion */
+.anim-orb {
+  background: var(--color-accent);
+  filter: blur(90px);
+  will-change: transform;
+}
+
+.anim-orb-a {
+  opacity: 0.16;
+  animation: orb-drift-a 26s ease-in-out infinite alternate;
+}
+
+.anim-orb-b {
+  opacity: 0.08;
+  animation: orb-drift-b 34s ease-in-out infinite alternate;
+}
+
+.anim-piece {
+  opacity: 0.05;
+  will-change: transform;
+}
+
+.anim-piece-a {
+  animation: piece-float-a 22s ease-in-out infinite alternate;
+}
+
+.anim-piece-b {
+  animation: piece-float-b 28s ease-in-out infinite alternate;
+}
+
+.anim-piece-c {
+  animation: piece-float-c 25s ease-in-out infinite alternate;
+}
+
+@keyframes orb-drift-a {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(-8rem, 6rem, 0) scale(1.25);
+  }
+}
+
+@keyframes orb-drift-b {
+  from {
+    transform: translate3d(0, 0, 0) scale(1.15);
+  }
+  to {
+    transform: translate3d(7rem, -4rem, 0) scale(0.9);
+  }
+}
+
+@keyframes piece-float-a {
+  from {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  to {
+    transform: translate3d(-3rem, 2.5rem, 0) rotate(18deg);
+  }
+}
+
+@keyframes piece-float-b {
+  from {
+    transform: translate3d(0, 0, 0) rotate(8deg);
+  }
+  to {
+    transform: translate3d(2.5rem, -3rem, 0) rotate(-14deg);
+  }
+}
+
+@keyframes piece-float-c {
+  from {
+    transform: translate3d(0, 0, 0) rotate(-6deg);
+  }
+  to {
+    transform: translate3d(3rem, -2rem, 0) rotate(12deg);
+  }
+}
+
+/* Hero text entrance */
+.hero-word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(1.1em);
+  animation: hero-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero-line {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+.hero-fade {
+  opacity: 0;
+  animation: hero-fade 0.8s ease-out forwards;
+}
+
+@keyframes hero-rise {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-orb,
+  .anim-piece {
+    animation: none;
+  }
+
+  .hero-word,
+  .hero-fade {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
