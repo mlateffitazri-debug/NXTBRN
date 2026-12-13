@@ -134,6 +134,11 @@ export function DeviceShowcase() {
       ref={stage}
       aria-label="Our apps on Garmin watches and phone. Drag to turn."
       className="relative h-[200px] cursor-grab touch-pan-y select-none overflow-hidden active:cursor-grabbing sm:h-[260px] lg:h-[300px]"
+      // feathered edges: devices fade out smoothly and are fully gone at both sides
+      style={{
+        maskImage: "linear-gradient(to right, transparent 0%, transparent 14%, #000 38%, #000 62%, transparent 86%, transparent 100%)",
+        WebkitMaskImage: "linear-gradient(to right, transparent 0%, transparent 14%, #000 38%, #000 62%, transparent 86%, transparent 100%)",
+      }}
     >
       {DEVICES.map((d, i) => (
         <div
