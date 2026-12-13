@@ -10,9 +10,10 @@ import {
   Compass,
   RefreshCw,
 } from "lucide-react";
-import { Check } from "lucide-react";
+import { ArrowUpRight, Check } from "lucide-react";
 import { Container, Eyebrow, PageHero } from "@/components/ui";
 import { LaptopMockup } from "@/components/LaptopMockup";
+import { IPadMockup } from "@/components/IPadMockup";
 
 export const metadata: Metadata = {
   title: "Services",
@@ -49,11 +50,30 @@ const CREDORA: Showcase = {
 type WatchShot = { app: string; model: string; src: string; href?: string };
 
 const WATCHES: WatchShot[] = [
-  { app: "PathRanger", model: "Instinct 3", src: "/products/pathranger/watch-nav.webp", href: "/products/pathranger" },
+  { app: "PathRanger", model: "Instinct 3", src: "/products/pathranger/watch-nav.webp", href: "https://pathranger.nxtbrn.com" },
   { app: "AraQibla", model: "fēnix 8", src: "/products/araqibla/fenix8-qibla.webp" },
   { app: "AraQibla", model: "Venu 4", src: "/products/araqibla/venu4-qibla.webp" },
-  { app: "PaceWars", model: "Forerunner", src: "/products/pacewars/4-running.webp", href: "/products/pacewars" },
+  { app: "PaceWars", model: "Forerunner", src: "/products/pacewars/4-running.webp", href: "https://pacewars.app" },
+  { app: "NavalRanger", model: "fēnix 8", src: "/products/navalranger/watch-sextant.webp", href: "/products" },
 ];
+
+// LatiHunt (latihunt.app): our learning-game app, shown on an iPad. Screens are
+// captured from the live app's free demo at iPad Air size (1180×820).
+const LATIHUNT = {
+  name: "LatiHunt",
+  url: "https://latihunt.app",
+  urlLabel: "latihunt.app",
+  tagline: "Learning gamification",
+  summary:
+    "A learning game by Teacher Liana for kindergarten, Year 1 and PPKI pupils. Children learn through play and collect XP as they go. Built as a Progressive Web App that installs on iPad, Android tablets and phones.",
+  points: [
+    "Letter tracing & object matching",
+    "BM, English, Maths & Science",
+    "Colouring and free drawing",
+    "PPKI special-education practice",
+  ],
+  slides: ["home", "subjects", "tracing", "matching", "colouring", "ppki"].map((n) => `/work/latihunt-${n}.webp`),
+};
 
 const SERVICES: {
   id: string;
@@ -65,6 +85,7 @@ const SERVICES: {
   deliverables?: string[];
   showcase?: Showcase;
   watches?: WatchShot[];
+  tablets?: typeof LATIHUNT;
 }[] = [
   {
     id: "saas",
@@ -115,6 +136,7 @@ const SERVICES: {
   },
   {
     id: "mobile",
+    tablets: LATIHUNT,
     icon: Smartphone,
     letter: "C",
     title: "Mobile App Development",
@@ -247,7 +269,7 @@ export default function ServicesPage() {
         description="From early-stage ideas to fully deployed digital platforms, NXTBRN Digital provides end-to-end product development services."
       />
 
-      <section className="py-14 md:py-24">
+      <section className="py-12 md:py-16">
         <Container className="space-y-10 lg:space-y-20">
           {SERVICES.map((service) => {
             const Icon = service.icon;
@@ -297,15 +319,51 @@ export default function ServicesPage() {
                   )}
                 </div>
 
+                {service.tablets && (
+                  <div
+                    data-reveal
+                    style={{ gridColumn: "1 / -1" }}
+                    className="glass-card grid items-center gap-8 rounded-[2rem] p-6 md:p-12 lg:min-h-[34rem] lg:grid-cols-[0.9fr_1.1fr] lg:gap-14"
+                  >
+                    <div>
+                      <p className="font-mono text-[0.68rem] uppercase tracking-[0.18em] text-muted">
+                        Mobile app · {service.tablets.tagline}
+                      </p>
+                      <h3 className="mt-3 font-heading text-2xl font-semibold tracking-tight md:mt-4 md:text-4xl">
+                        {service.tablets.name}
+                      </h3>
+                      <p className="mt-3 text-sm leading-relaxed text-muted md:mt-4 md:text-base">{service.tablets.summary}</p>
+                      <ul className="mt-6 hidden gap-3 sm:grid sm:grid-cols-2 md:mt-8">
+                        {service.tablets.points.map((pt) => (
+                          <li key={pt} className="flex gap-2.5 text-sm text-paper/90">
+                            <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent" /> {pt}
+                          </li>
+                        ))}
+                      </ul>
+                      <a
+                        href={service.tablets.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-6 inline-flex items-center gap-2 rounded-xl border border-line px-5 py-3 text-sm font-semibold hover:border-paper/40 md:mt-9"
+                      >
+                        Visit {service.tablets.urlLabel} <ArrowUpRight className="h-4 w-4" />
+                      </a>
+                    </div>
+                    <div className="flex justify-center">
+                      <IPadMockup slides={service.tablets.slides} alt={`${service.tablets.name} on an iPad`} />
+                    </div>
+                  </div>
+                )}
+
                 {service.watches && (
-                  <div data-reveal style={{ gridColumn: "1 / -1" }} className="glass-card rounded-[2rem] p-6 md:p-12">
+                  <div data-reveal style={{ gridColumn: "1 / -1" }} className="glass-card flex flex-col justify-center rounded-[2rem] p-6 md:p-12 lg:min-h-[34rem]">
                     <p className="font-mono text-[0.68rem] uppercase tracking-[0.18em] text-muted">
                       Our Garmin apps · live on Connect IQ
                     </p>
                     <h3 className="mt-3 font-heading text-2xl font-semibold tracking-tight md:mt-4 md:text-4xl">
-                      PathRanger, AraQibla &amp; PaceWars
+                      PathRanger, AraQibla, PaceWars &amp; NavalRanger
                     </h3>
-                    <div className="mt-8 grid grid-cols-2 items-end gap-x-4 gap-y-8 md:mt-10 md:grid-cols-4 md:gap-x-6">
+                    <div className="mt-8 grid grid-cols-2 items-end gap-x-4 gap-y-8 md:mt-10 sm:grid-cols-3 md:grid-cols-5 md:gap-x-6">
                       {service.watches.map((w) => {
                         const body = (
                           <>
@@ -323,7 +381,7 @@ export default function ServicesPage() {
                           </>
                         );
                         return w.href ? (
-                          <a key={w.src} href={w.href} className="group block">
+                          <a key={w.src} href={w.href} target="_blank" rel="noopener noreferrer" className="group block">
                             {body}
                           </a>
                         ) : (
@@ -340,7 +398,7 @@ export default function ServicesPage() {
                   <div
                     data-reveal
                     style={{ gridColumn: "1 / -1" }}
-                    className="glass-card grid items-center gap-8 rounded-[2rem] p-6 md:p-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14"
+                    className="glass-card grid items-center gap-8 rounded-[2rem] p-6 md:p-12 lg:min-h-[34rem] lg:grid-cols-[0.9fr_1.1fr] lg:gap-14"
                   >
                     <div>
                       <p className="font-mono text-[0.68rem] uppercase tracking-[0.18em] text-muted">

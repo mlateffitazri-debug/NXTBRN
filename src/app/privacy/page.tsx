@@ -9,7 +9,7 @@ export default function PrivacyPage() {
   return (
     <>
       <PageHero eyebrow="Legal" title="Privacy Policy" />
-      <section className="py-14 md:py-24">
+      <section className="py-12 md:py-16">
         <Container className="max-w-3xl space-y-6 leading-relaxed text-muted">
           <p>
             This page will outline how NXTBRN Digital collects, uses and

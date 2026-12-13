@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 const STATS = [
-  { value: "3", label: "Garmin apps of our own" },
+  { value: "4", label: "Garmin apps of our own" },
   { value: "4", label: "Client websites live" },
   { value: "1", label: "Offline SaaS platform" },
   { value: "KL", label: "Kuala Lumpur, Malaysia" },
@@ -31,7 +31,7 @@ const CHAPTERS = [
   {
     no: "03",
     title: "Sport first",
-    text: "PathRanger, PaceWars and AraQibla went where phones fail: offline topo, relay racing and prayer direction, right on the wrist.",
+    text: "PathRanger, PaceWars, AraQibla and NavalRanger went where phones fail: offline topo, relay racing, prayer direction and star navigation at sea, right on the wrist.",
   },
   {
     no: "04",
@@ -47,9 +47,9 @@ const TEAM = [
 ];
 
 const BUILT = [
-  { src: "/products/pathranger/watch-topo.webp", label: "PathRanger", href: "/products/pathranger" },
+  { src: "/products/pathranger/watch-topo.webp", label: "PathRanger", href: "https://pathranger.nxtbrn.com" },
   { src: "/products/araqibla/venu4-qibla.webp", label: "AraQibla", href: "/services#wearable" },
-  { src: "/products/pacewars/3-your_turn.webp", label: "PaceWars", href: "/products/pacewars" },
+  { src: "/products/pacewars/3-your_turn.webp", label: "PaceWars", href: "https://pacewars.app" },
   { src: "/work/credora-box.webp", label: "Credora V4", href: "/services#saas" },
 ];
 
@@ -107,7 +107,7 @@ export default function AboutPage() {
       </section>
 
       {/* MISSION */}
-      <section className="py-14 md:py-24">
+      <section className="py-12 md:py-16">
         <Container className="text-center">
           <div data-reveal>
             <Pill>Mission</Pill>
@@ -121,9 +121,9 @@ export default function AboutPage() {
       </section>
 
       {/* STORY */}
-      <section className="border-t border-line py-14 md:py-24">
+      <section className="border-t border-line py-12 md:py-16">
         <Container>
-          <div data-reveal className="mb-8 text-center md:mb-12">
+          <div data-reveal className="mb-8 text-center md:mb-10">
             <Pill>Our Story</Pill>
             <h2 className="mt-5 font-heading text-3xl font-light tracking-[-0.02em] md:text-5xl">
               How NXTBRN <span className="glow-text">came to be</span>.
@@ -142,9 +142,9 @@ export default function AboutPage() {
       </section>
 
       {/* LOGO + PEOPLE (bento) */}
-      <section className="border-t border-line py-14 md:py-24">
+      <section className="border-t border-line py-12 md:py-16">
         <Container>
-          <div data-reveal className="mb-8 text-center md:mb-12">
+          <div data-reveal className="mb-8 text-center md:mb-10">
             <Pill>The People</Pill>
             <h2 className="mt-5 font-heading text-3xl font-light tracking-[-0.02em] md:text-5xl">
               Four pieces. <span className="glow-text">One brain.</span>
@@ -201,7 +201,7 @@ export default function AboutPage() {
       </section>
 
       {/* WHAT WE'VE BUILT */}
-      <section className="border-t border-line py-14 md:py-24">
+      <section className="border-t border-line py-12 md:py-16">
         <Container>
           <div data-reveal className="mb-8 flex flex-wrap items-end justify-between gap-4 md:mb-12">
             <div>
@@ -219,6 +219,7 @@ export default function AboutPage() {
               <Link
                 key={b.label}
                 href={b.href}
+                {...(b.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                 className="glass-card group flex flex-col items-center rounded-2xl p-5 transition-colors hover:border-paper/30 md:p-6"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -236,7 +237,7 @@ export default function AboutPage() {
       </section>
 
       {/* CTA */}
-      <section className="pb-16 md:pb-28">
+      <section className="pb-12 md:pb-20">
         <Container>
           <div
             data-reveal

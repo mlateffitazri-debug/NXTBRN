@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { Container, PageHero } from "@/components/ui";
 import { PRODUCTS } from "@/lib/products";
 
 export const metadata: Metadata = {
-  title: "Products",
+  title: "Apps",
   description:
-    "PathRanger and PaceWars: Garmin apps built in Malaysia by NXTBRN Digital, for navigation and team race timing.",
+    "PathRanger, PaceWars and NavalRanger: Garmin apps built in Malaysia by NXTBRN Digital, for land navigation, team race timing and celestial navigation at sea.",
 };
 
 export default function ProductsPage() {
@@ -20,51 +19,57 @@ export default function ProductsPage() {
             Sport apps that work where <span className="text-accent">others stop</span>.
           </>
         }
-        description="Our first chapter is sport. Two Garmin apps, designed, built and launched by NXTBRN Digital in Kuala Lumpur."
+        description="Our first chapter is sport. Garmin apps designed, built and launched by NXTBRN Digital in Kuala Lumpur."
       />
 
-      <section className="py-14 md:py-24">
-        <Container className="space-y-8">
+      <section className="pb-12 md:pb-16">
+        <Container className="space-y-4 md:space-y-6">
           {PRODUCTS.map((p, i) => (
             <article
               key={p.slug}
               data-reveal
-              className="glass-card grid items-center gap-10 overflow-hidden rounded-[2rem] p-8 md:p-12 lg:grid-cols-[1.2fr_1fr]"
+              className="glass-card grid items-center gap-6 overflow-hidden rounded-[2rem] p-6 md:grid-cols-[1.3fr_auto] md:gap-10 md:p-10"
             >
-              <div className={i % 2 ? "lg:order-2" : ""}>
-                <div className="flex items-center gap-4">
+              <div className={i % 2 ? "md:order-2" : ""}>
+                <div className="flex items-center gap-3">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={p.logo} alt={`${p.name} logo`} className="h-14 w-14 rounded-xl object-contain" />
-                  <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted">{p.category}</p>
+                  <img src={p.logo} alt={`${p.name} logo`} className="h-12 w-12 rounded-xl object-contain" />
+                  <div>
+                    <h2 className="font-heading text-3xl font-semibold tracking-tight md:text-4xl">{p.name}</h2>
+                    <p className="font-mono text-[0.65rem] uppercase tracking-[0.16em] text-muted">{p.category}</p>
+                  </div>
                 </div>
-                <h2 className="mt-6 text-4xl font-semibold tracking-tight md:text-5xl">{p.name}</h2>
-                <p className={`mt-3 text-xl font-semibold ${p.accent}`}>{p.tagline}</p>
-                <p className="mt-4 leading-relaxed text-muted">{p.summary}</p>
-                <div className="mt-8 flex flex-wrap gap-3">
-                  <Link
-                    href={`/products/${p.slug}`}
-                    className="inline-flex items-center gap-2 rounded-full bg-accent px-7 py-3.5 text-sm font-semibold text-ink hover:bg-white"
-                  >
-                    Discover {p.name} <ArrowRight className="h-4 w-4" />
-                  </Link>
+                <p className={`mt-4 text-lg font-semibold md:text-xl ${p.accent}`}>{p.tagline}</p>
+                <p className="mt-2 text-sm leading-relaxed text-muted md:text-base">{p.summary}</p>
+                <dl className="mt-5 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-4">
+                  {p.stats.map((s) => (
+                    <div key={s.label} className="bg-ink/90 p-3 md:p-4">
+                      <dt className="font-heading text-xl md:text-2xl">{s.value}</dt>
+                      <dd className="mt-0.5 text-[0.7rem] leading-snug text-muted">{s.label}</dd>
+                    </div>
+                  ))}
+                </dl>
+                {p.url ? (
                   <a
                     href={p.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full border border-line px-7 py-3.5 text-sm font-semibold hover:border-accent hover:text-accent"
+                    className="mt-6 inline-flex items-center gap-2 rounded-xl bg-accent px-6 py-3 text-sm font-semibold text-ink hover:bg-white"
                   >
-                    {p.urlLabel} <ArrowUpRight className="h-4 w-4" />
+                    Visit {p.urlLabel} <ArrowUpRight className="h-4 w-4" />
                   </a>
-                </div>
+                ) : (
+                  <span className="mt-6 inline-flex items-center gap-2 rounded-xl border border-line px-6 py-3 text-sm font-semibold text-paper">
+                    {p.urlLabel}
+                  </span>
+                )}
               </div>
-              <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line">
-                {p.stats.map((s) => (
-                  <div key={s.label} className="bg-ink/90 p-6">
-                    <dt className="font-heading text-3xl font-normal">{s.value}</dt>
-                    <dd className="mt-1 text-xs text-muted">{s.label}</dd>
-                  </div>
-                ))}
-              </dl>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={p.image}
+                alt={`${p.name} on a Garmin watch`}
+                className={`mx-auto w-[180px] drop-shadow-[0_30px_40px_rgba(0,0,0,0.85)] md:w-[240px] ${i % 2 ? "md:order-1" : ""}`}
+              />
             </article>
           ))}
         </Container>

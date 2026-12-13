@@ -47,12 +47,12 @@ export default function Home() {
   return (
     <>
       {/* HERO */}
-      <section className="relative overflow-hidden pt-28 md:pt-44">
+      <section className="relative overflow-hidden pt-28 md:pt-36">
         <Container className="text-center">
           <div className="hero-fade">
             <Pill>Software & Apps Studio · Kuala Lumpur</Pill>
           </div>
-          <h1 className="mx-auto mt-8 max-w-5xl font-heading text-[3.4rem] font-light leading-[1.02] tracking-[-0.03em] sm:text-7xl lg:text-[6.5rem]">
+          <h1 className="mx-auto mt-6 max-w-5xl font-heading text-[3.4rem] font-light leading-[1.02] tracking-[-0.03em] sm:text-7xl lg:text-[6.5rem]">
             <span className="hero-fade inline-block glow-white" style={{ animationDelay: "0.05s" }}>
               Building the
             </span>
@@ -62,13 +62,13 @@ export default function Home() {
             </span>
           </h1>
           <p
-            className="hero-fade mx-auto mt-8 max-w-2xl text-lg leading-relaxed text-muted"
+            className="hero-fade mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted"
             style={{ animationDelay: "0.4s" }}
           >
             NXTBRN Digital does not do ordinary builds. We make apps that stand apart from the rest,
             and systems that fit what people need today, starting with sport.
           </p>
-          <div className="hero-fade mt-10 flex flex-wrap justify-center gap-3" style={{ animationDelay: "0.55s" }}>
+          <div className="hero-fade mt-8 flex flex-wrap justify-center gap-3" style={{ animationDelay: "0.55s" }}>
             <Button href="/products" className="!rounded-xl">
               Explore our apps <ArrowRight className="h-4 w-4" />
             </Button>
@@ -79,23 +79,24 @@ export default function Home() {
               Start a project <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
-          <p className="hero-fade mt-8 text-sm text-muted" style={{ animationDelay: "0.7s" }}>
+          <p className="hero-fade mt-6 text-sm text-muted" style={{ animationDelay: "0.7s" }}>
             Live on Garmin: <span className="text-paper">PathRanger</span> ·{" "}
-            <span className="text-paper">PaceWars</span>
+            <span className="text-paper">PaceWars</span> ·{" "}
+            <span className="text-paper">NavalRanger</span>
           </p>
         </Container>
 
-        <div className="hero-fade mt-10 md:mt-20" style={{ animationDelay: "0.8s" }}>
+        <div className="hero-fade mt-8 md:mt-10" style={{ animationDelay: "0.8s" }}>
           <DeviceShowcase />
         </div>
       </section>
 
       {/* WHY / FEATURE ROWS */}
-      <section className="pb-14 pt-10 md:pb-24 md:pt-16 lg:pb-32">
+      <section className="pb-12 pt-8 md:pb-16 md:pt-12 lg:pb-20">
         <Container>
-          <div data-reveal className="mb-10 text-center md:mb-16">
+          <div data-reveal className="mb-8 text-center md:mb-10">
             <Pill>Why NXTBRN</Pill>
-            <h2 className="mt-6 font-heading text-4xl font-light leading-tight tracking-[-0.02em] md:text-6xl">
+            <h2 className="mt-6 font-heading text-4xl font-light leading-tight tracking-[-0.02em] md:text-5xl">
               <span className="glow-white">Different apps.</span>
               <br />
               <span className="glow-text">Built for today.</span>
@@ -115,27 +116,39 @@ export default function Home() {
       </section>
 
       {/* STORY */}
-      <section className="py-14 md:py-24 lg:py-32">
-        <Container className="text-center">
-          <div data-reveal>
-            <Pill>Our Story</Pill>
-            <h2 className="mx-auto mt-6 max-w-3xl font-heading text-4xl font-light leading-tight tracking-[-0.02em] md:text-6xl">
-              A Malaysian tech studio with a <span className="glow-text">different brain</span>.
-            </h2>
-          </div>
-          <div data-reveal-stagger className="mx-auto mt-6 max-w-2xl space-y-4 leading-relaxed text-muted md:mt-10 md:space-y-5 md:text-lg">
-            <p>
-              NXTBRN Digital started in Kuala Lumpur with one idea from our founder,{" "}
-              <span className="text-paper">Lateffi Tazri</span>: the next great apps will not be copies of
-              what already exists. They will be the pieces nobody has put together yet.
-            </p>
-            <p>
-              That is our logo: a brain of four puzzle pieces. Builders, marketers and corporate
-              communication working as one, so every product is engineered, launched and explained
-              properly.
-            </p>
+      <section className="py-12 md:py-16 lg:py-20">
+        <Container>
+          <div
+            data-reveal
+            className="glass-card grid items-center gap-6 overflow-hidden rounded-[2rem] p-6 md:grid-cols-[auto_1fr] md:gap-12 md:p-10 lg:p-12"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/brand/nxtbrn-logo-white.svg"
+              alt="NXTBRN Digital logo: a brain of four puzzle pieces"
+              className="mx-auto h-28 w-auto md:h-44 lg:h-52"
+            />
             <div>
-              <Link href="/about" className="inline-flex items-center gap-2 text-sm font-semibold text-paper hover:text-accent">
+              <Pill>Our Story</Pill>
+              <h2 className="mt-4 font-heading text-3xl font-light leading-tight tracking-[-0.02em] md:text-4xl">
+                A Malaysian tech studio with a <span className="glow-text">different brain</span>.
+              </h2>
+              <div className="mt-4 space-y-3 leading-relaxed text-muted">
+                <p>
+                  NXTBRN Digital started in Kuala Lumpur with one idea from our founder,{" "}
+                  <span className="text-paper">Lateffi Tazri</span>: the next great apps will not be copies
+                  of what already exists. They will be the pieces nobody has put together yet.
+                </p>
+                <p className="hidden sm:block">
+                  That is our logo: a brain of four puzzle pieces. Builders, marketers and corporate
+                  communication working as one, so every product is engineered, launched and explained
+                  properly.
+                </p>
+              </div>
+              <Link
+                href="/about"
+                className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-paper hover:text-accent"
+              >
                 Read the full story <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
@@ -144,61 +157,57 @@ export default function Home() {
       </section>
 
       {/* PRODUCTS */}
-      <section className="border-t border-line py-14 md:py-24 lg:py-32">
+      <section className="border-t border-line py-12 md:py-16 lg:py-20">
         <Container>
-          <div data-reveal className="mb-8 text-center md:mb-14">
+          <div data-reveal className="mb-8 text-center md:mb-10">
             <Pill>In-house Apps</Pill>
-            <h2 className="mt-6 font-heading text-4xl font-light tracking-[-0.02em] md:text-6xl">
+            <h2 className="mt-6 font-heading text-4xl font-light tracking-[-0.02em] md:text-5xl">
               Built in-house. Live on real wrists.
             </h2>
           </div>
 
           <div data-reveal-stagger className="grid gap-4 md:grid-cols-2 md:gap-6">
-            {PRODUCTS.map((p) => (
-              <article key={p.slug} className="glass-card group relative flex flex-col overflow-hidden rounded-3xl p-6 lg:p-10">
-                <div className="flex items-center gap-4">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={p.logo} alt={`${p.name} logo`} className="h-14 w-14 rounded-2xl object-contain" />
-                  <div>
-                    <h3 className="font-heading text-2xl font-semibold">{p.name}</h3>
-                    <p className="font-mono text-[0.68rem] uppercase tracking-[0.15em] text-muted">{p.category}</p>
+            {PRODUCTS.map((p) => {
+              const Card = p.url ? "a" : "div";
+              return (
+              <Card
+                key={p.slug}
+                {...(p.url ? { href: p.url, target: "_blank", rel: "noopener noreferrer" } : {})}
+                className="glass-card group relative grid grid-cols-[1fr_auto] items-center gap-4 overflow-hidden rounded-3xl p-5 transition-colors hover:border-paper/25 sm:p-6 md:last:odd:col-span-2 lg:p-8"
+              >
+                <div className="min-w-0">
+                  <div className="flex items-center gap-3">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={p.logo} alt="" className="h-10 w-10 rounded-xl object-contain lg:h-12 lg:w-12" />
+                    <h3 className="font-heading text-xl font-semibold lg:text-2xl">{p.name}</h3>
                   </div>
+                  <p className="mt-3 font-mono text-[0.62rem] uppercase tracking-[0.15em] text-muted">{p.category}</p>
+                  <p className={`mt-2 font-medium lg:text-lg ${p.accent}`}>{p.tagline}</p>
+                  <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted">{p.summary}</p>
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-paper group-hover:text-accent">
+                    {p.urlLabel} {p.url && <ArrowUpRight className="h-4 w-4" />}
+                  </span>
                 </div>
-                <p className={`mt-5 text-lg font-medium lg:mt-8 lg:text-xl ${p.accent}`}>{p.tagline}</p>
-                <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted lg:mt-3 lg:line-clamp-none lg:text-base">{p.summary}</p>
-                <dl className="mt-8 hidden grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line lg:grid">
-                  {p.stats.map((s) => (
-                    <div key={s.label} className="bg-ink p-4">
-                      <dt className="font-heading text-2xl font-normal text-paper">{s.value}</dt>
-                      <dd className="mt-1 text-xs text-muted">{s.label}</dd>
-                    </div>
-                  ))}
-                </dl>
-                <div className="mt-6 flex flex-wrap items-center gap-3 lg:mt-8">
-                  <Button href={`/products/${p.slug}`} className="!rounded-xl">
-                    Discover {p.name} <ArrowRight className="h-4 w-4" />
-                  </Button>
-                  <a
-                    href={p.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-3.5 text-sm font-semibold hover:text-accent"
-                  >
-                    {p.urlLabel} <ArrowUpRight className="h-4 w-4" />
-                  </a>
-                </div>
-              </article>
-            ))}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={p.image}
+                  alt={`${p.name} on a Garmin watch`}
+                  loading="lazy"
+                  className="w-[110px] drop-shadow-[0_24px_30px_rgba(0,0,0,0.85)] transition-transform duration-500 group-hover:-translate-y-1 group-hover:rotate-[-3deg] sm:w-[140px] lg:w-[170px]"
+                />
+              </Card>
+              );
+            })}
           </div>
         </Container>
       </section>
 
       {/* CLIENT WORK (kept apart from the in-house apps) */}
-      <section className="border-t border-line py-14 md:py-24 lg:py-32">
+      <section className="border-t border-line py-12 md:py-16 lg:py-20">
         <Container>
-          <div data-reveal className="mb-8 text-center md:mb-14">
+          <div data-reveal className="mb-8 text-center md:mb-10">
             <Pill>Client Work</Pill>
-            <h2 className="mt-6 font-heading text-4xl font-light tracking-[-0.02em] md:text-6xl">
+            <h2 className="mt-6 font-heading text-4xl font-light tracking-[-0.02em] md:text-5xl">
               Built for clients. <span className="glow-text">Made to convert.</span>
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-muted md:mt-5 md:text-lg">
@@ -216,11 +225,11 @@ export default function Home() {
       </section>
 
       {/* PROCESS */}
-      <section className="border-t border-line py-14 md:py-24 lg:py-32">
+      <section className="border-t border-line py-12 md:py-16 lg:py-20">
         <Container>
-          <div data-reveal className="mb-8 text-center md:mb-14">
+          <div data-reveal className="mb-8 text-center md:mb-10">
             <Pill>How We Work</Pill>
-            <h2 className="mt-6 font-heading text-4xl font-light tracking-[-0.02em] md:text-6xl">
+            <h2 className="mt-6 font-heading text-4xl font-light tracking-[-0.02em] md:text-5xl">
               Four pieces. One product.
             </h2>
           </div>
@@ -237,18 +246,18 @@ export default function Home() {
       </section>
 
       {/* CTA */}
-      <section className="py-16 md:py-28 lg:py-40">
+      <section className="py-12 md:py-16 lg:py-20">
         <Container className="text-center">
           <div data-reveal>
-            <h2 className="mx-auto max-w-3xl font-heading text-4xl font-light leading-tight tracking-[-0.02em] md:text-6xl">
+            <h2 className="mx-auto max-w-3xl font-heading text-4xl font-light leading-tight tracking-[-0.02em] md:text-5xl">
               <span className="glow-white">Have the next app</span>
               <br />
               <span className="glow-text">in mind?</span>
             </h2>
-            <p className="mx-auto mt-6 max-w-xl text-lg text-muted">
+            <p className="mx-auto mt-4 max-w-xl text-muted md:text-lg">
               Tell us the idea. We will help you find the piece that makes it different, then build it.
             </p>
-            <div className="mt-10 flex flex-wrap justify-center gap-3">
+            <div className="mt-7 flex flex-wrap justify-center gap-3">
               <Button href="/contact" className="!rounded-xl">
                 Talk to NXTBRN <ArrowRight className="h-4 w-4" />
               </Button>

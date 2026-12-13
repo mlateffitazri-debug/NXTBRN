@@ -20,7 +20,7 @@ export default function WorkPage() {
         }
         description="Alongside our own apps, we build web products for clients: lead funnels, calculators and systems that turn visitors into conversations."
       />
-      <section className="py-14 md:py-24">
+      <section className="py-12 md:py-16">
         <Container>
           <ClientWorkList />
         </Container>

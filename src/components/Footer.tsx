@@ -11,8 +11,9 @@ const NAV: { label: string; href?: string; items?: Item[] }[] = [
     label: "Apps",
     items: [
       { href: "/products", label: "All apps" },
-      { href: "/products/pathranger", label: "PathRanger" },
-      { href: "/products/pacewars", label: "PaceWars" },
+      { href: "https://pathranger.nxtbrn.com", label: "PathRanger" },
+      { href: "https://pacewars.app", label: "PaceWars" },
+      { href: "/products", label: "NavalRanger" },
     ],
   },
   {
@@ -44,7 +45,11 @@ function Dropdown({ label, items }: { label: string; items: Item[] }) {
         {items.map((item) => (
           <li key={item.label}>
             {item.href ? (
-              <Link href={item.href} className="block rounded-lg px-3 py-2 text-paper/80 hover:bg-white/[0.05] hover:text-paper">
+              <Link
+                href={item.href}
+                {...(item.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                className="block rounded-lg px-3 py-2 text-paper/80 hover:bg-white/[0.05] hover:text-paper"
+              >
                 {item.label}
               </Link>
             ) : (

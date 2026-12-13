@@ -1,15 +1,17 @@
 // The NXTBRN Digital product line. Facts are taken from each product's own
-// live site (pathranger.nxtbrn.com, pacewars.app).
+// live site (pathranger.nxtbrn.com, pacewars.app) or, for NavalRanger, its
+// Connect IQ store listing (1.1.0 beta).
 
 export type Product = {
-  slug: "pathranger" | "pacewars";
+  slug: "pathranger" | "pacewars" | "navalranger";
   name: string;
   tagline: string;
   category: string;
   summary: string;
-  url: string;
+  url?: string; // no public site yet → card shows urlLabel without a link
   urlLabel: string;
   logo: string;
+  image: string; // watch mockup for cards
   accent: string; // tailwind text colour class for product accents
   stats: { value: string; label: string }[];
 };
@@ -25,6 +27,7 @@ export const PRODUCTS: Product[] = [
     url: "https://pathranger.nxtbrn.com",
     urlLabel: "pathranger.nxtbrn.com",
     logo: "/products/pathranger/logo.webp",
+    image: "/products/pathranger/watch-nav.webp",
     accent: "text-amber-400",
     stats: [
       { value: "92", label: "map areas · Peninsular Malaysia" },
@@ -43,6 +46,7 @@ export const PRODUCTS: Product[] = [
     url: "https://pacewars.app",
     urlLabel: "pacewars.app",
     logo: "/products/pacewars/logo-round.png",
+    image: "/products/pacewars/3-your_turn.webp",
     accent: "text-red-500",
     stats: [
       { value: "0", label: "timing mats needed" },
@@ -51,7 +55,22 @@ export const PRODUCTS: Product[] = [
       { value: "RM20", label: "per race, tokens never expire" },
     ],
   },
+  {
+    slug: "navalranger",
+    name: "NavalRanger",
+    tagline: "Navigate by the stars. No signal needed.",
+    category: "Celestial navigation · Garmin Connect IQ",
+    summary:
+      "NavalRanger turns a Garmin watch into an offline celestial navigator: a zenith sky map in a rotating compass bezel, a digital sextant that measures star altitudes with the watch's own sensors, sight reduction and a least-squares position fix. When GPS is lost or jammed, it keeps navigating by the stars.",
+    urlLabel: "Free beta · Connect IQ",
+    logo: "/products/navalranger/logo.webp",
+    image: "/products/navalranger/watch-sky.webp",
+    accent: "text-orange-400",
+    stats: [
+      { value: "57", label: "navigational stars + Polaris & Sun" },
+      { value: "<0.01′", label: "almanac accuracy, computed on watch" },
+      { value: "100%", label: "offline · GPS only a helper" },
+      { value: "36", label: "Garmin watch models" },
+    ],
+  },
 ];
-
-export const getProduct = (slug: Product["slug"]) =>
-  PRODUCTS.find((p) => p.slug === slug)!;

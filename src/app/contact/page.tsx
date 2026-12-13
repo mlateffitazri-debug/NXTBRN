@@ -18,7 +18,7 @@ export default function ContactPage() {
         description="Let's turn your idea into a digital product that people can use, trust and grow with."
       />
 
-      <section className="py-14 md:py-24">
+      <section className="py-12 md:py-16">
         <Container className="grid gap-16 md:grid-cols-[1fr_1.6fr]">
           <div data-reveal>
             <Eyebrow>Contact Details</Eyebrow>
