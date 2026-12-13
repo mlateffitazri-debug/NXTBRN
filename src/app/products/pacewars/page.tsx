@@ -52,11 +52,11 @@ export default function PaceWarsPage() {
     <>
       <ProductHero product={product} secondary={{ href: WATCH_APP, label: "Get the watch app" }} />
 
-      <section className="py-24">
+      <section className="py-14 md:py-24">
         <Container className="grid gap-12 lg:grid-cols-2">
           <div data-reveal>
             <Eyebrow>Two race formats</Eyebrow>
-            <h2 className="text-3xl font-bold tracking-tight md:text-5xl">The digital ekiden & relay system.</h2>
+            <h2 className="text-3xl font-light tracking-tight md:text-5xl">The digital ekiden & relay system.</h2>
           </div>
           <div data-reveal-stagger className="grid gap-4 sm:grid-cols-2">
             <div className="rounded-2xl border border-line bg-surface/60 p-6">
@@ -96,11 +96,11 @@ export default function PaceWarsPage() {
         ]}
       />
 
-      <section className="border-t border-line py-24">
+      <section className="border-t border-line py-14 md:py-24">
         <Container>
           <div data-reveal className="mb-12">
             <Eyebrow>How it works</Eyebrow>
-            <h2 className="text-3xl font-bold tracking-tight md:text-5xl">From sign-up to start gun.</h2>
+            <h2 className="text-3xl font-light tracking-tight md:text-5xl">From sign-up to start gun.</h2>
           </div>
           <ol data-reveal-stagger className="grid gap-6 md:grid-cols-5">
             {STEPS.map((s) => (
@@ -114,11 +114,11 @@ export default function PaceWarsPage() {
         </Container>
       </section>
 
-      <section className="border-t border-line py-24">
+      <section className="border-t border-line py-14 md:py-24">
         <Container>
           <div data-reveal className="mb-12 max-w-2xl">
             <Eyebrow>Pricing</Eyebrow>
-            <h2 className="text-3xl font-bold tracking-tight md:text-5xl">Pay per race. Buy in bulk.</h2>
+            <h2 className="text-3xl font-light tracking-tight md:text-5xl">Pay per race. Buy in bulk.</h2>
             <p className="mt-4 text-muted">Runners never pay. Tokens never expire; prices in Malaysian Ringgit.</p>
           </div>
           <div data-reveal-stagger className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">

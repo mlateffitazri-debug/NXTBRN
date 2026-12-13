@@ -1,117 +1,99 @@
 import Link from "next/link";
+import { ChevronUp } from "lucide-react";
 import { Logo } from "./Logo";
 import { Container } from "./ui";
 
-const COMPANY = [
-  { href: "/about", label: "About" },
-  { href: "/products", label: "Products" },
-  { href: "/contact", label: "Contact" },
+type Item = { href?: string; label: string };
+
+const NAV: { label: string; href?: string; items?: Item[] }[] = [
+  { label: "About", href: "/about" },
+  {
+    label: "Apps",
+    items: [
+      { href: "/products", label: "All apps" },
+      { href: "/products/pathranger", label: "PathRanger" },
+      { href: "/products/pacewars", label: "PaceWars" },
+    ],
+  },
+  {
+    label: "Services",
+    items: [
+      { href: "/services#wearable", label: "Wearable & Sports Apps" },
+      { href: "/services#saas", label: "SaaS Development" },
+      { href: "/services#web", label: "Web Applications" },
+      { href: "/services#ai", label: "AI Solutions" },
+    ],
+  },
+  { label: "Work", href: "/work" },
+  { label: "Contact", href: "/contact" },
+  {
+    label: "Follow",
+    items: ["LinkedIn", "Instagram", "Threads", "YouTube", "TikTok"].map((label) => ({ label })),
+  },
 ];
 
-const PRODUCT_LINKS = [
-  { href: "/products/pathranger", label: "PathRanger" },
-  { href: "/products/pacewars", label: "PaceWars" },
-];
-
-const SERVICES = [
-  { href: "/services#wearable", label: "Wearable & Sports Apps" },
-  { href: "/services#saas", label: "SaaS Development" },
-  { href: "/services#web", label: "Web Applications" },
-  { href: "/services#ai", label: "AI Solutions" },
-];
-
-const SOCIAL = ["LinkedIn", "Instagram", "Threads", "YouTube", "TikTok"];
+// A dropdown that opens upward; <details> keeps it working without JS.
+function Dropdown({ label, items }: { label: string; items: Item[] }) {
+  return (
+    <details className="group relative">
+      <summary className="flex cursor-pointer list-none items-center gap-1 text-paper/70 hover:text-paper [&::-webkit-details-marker]:hidden">
+        {label}
+        <ChevronUp className="h-3.5 w-3.5 transition-transform group-open:rotate-180" />
+      </summary>
+      <ul className="absolute bottom-full left-1/2 z-20 mb-3 min-w-48 -translate-x-1/2 rounded-xl border border-line bg-surface p-1.5 shadow-[0_20px_40px_-12px_rgba(0,0,0,0.8)]">
+        {items.map((item) => (
+          <li key={item.label}>
+            {item.href ? (
+              <Link href={item.href} className="block rounded-lg px-3 py-2 text-paper/80 hover:bg-white/[0.05] hover:text-paper">
+                {item.label}
+              </Link>
+            ) : (
+              <span className="block px-3 py-2 text-muted">{item.label}</span>
+            )}
+          </li>
+        ))}
+      </ul>
+    </details>
+  );
+}
 
 export function Footer() {
   return (
-    <footer className="border-t border-line bg-ink">
-      <Container className="grid grid-cols-2 gap-10 py-14 md:py-16 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1fr] lg:gap-12">
-        <div className="col-span-2 lg:col-span-1">
-          <Logo wordmarkClassName="h-6 w-auto" />
-          <p className="mt-5 max-w-xs text-sm leading-relaxed text-muted">
-            Building the next apps. A software and apps studio from
-            Kuala Lumpur, Malaysia.
-          </p>
-          <a
-            href="mailto:hello@nxtbrn.com"
-            className="mt-4 inline-block text-sm font-medium text-paper hover:text-accent"
-          >
-            hello@nxtbrn.com
-          </a>
-        </div>
+    <footer className="border-t border-line bg-ink py-8">
+      <Container>
+        <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <Logo markClassName="h-7 w-7" wordmarkClassName="h-5 w-auto" />
+            <a href="mailto:hello@nxtbrn.com" className="text-sm text-muted hover:text-paper">
+              hello@nxtbrn.com
+            </a>
+          </div>
 
-        <div>
-          <h3 className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-paper">
-            Company
-          </h3>
-          <ul className="flex flex-col gap-3">
-            {COMPANY.map((item) => (
-              <li key={item.href}>
-                <Link href={item.href} className="text-sm text-muted hover:text-accent">
-                  {item.label}
+          <nav className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
+            {NAV.map((n) =>
+              n.items ? (
+                <Dropdown key={n.label} label={n.label} items={n.items} />
+              ) : (
+                <Link key={n.label} href={n.href!} className="text-paper/70 hover:text-paper">
+                  {n.label}
                 </Link>
-              </li>
-            ))}
-          </ul>
+              ),
+            )}
+          </nav>
         </div>
 
-        <div>
-          <h3 className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-paper">
-            Services
-          </h3>
-          <ul className="flex flex-col gap-3">
-            {SERVICES.map((item) => (
-              <li key={item.label}>
-                <Link href={item.href} className="text-sm text-muted hover:text-accent">
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div>
-          <h3 className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-paper">
-            Products
-          </h3>
-          <ul className="flex flex-col gap-3">
-            {PRODUCT_LINKS.map((item) => (
-              <li key={item.href}>
-                <Link href={item.href} className="text-sm text-muted hover:text-accent">
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div>
-          <h3 className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-paper">
-            Follow
-          </h3>
-          <ul className="flex flex-col gap-3">
-            {SOCIAL.map((item) => (
-              <li key={item}>
-                <span className="text-sm text-muted">{item}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </Container>
-
-      <div className="border-t border-line">
-        <Container className="flex flex-col items-center justify-between gap-4 py-6 text-xs text-muted md:flex-row">
-          <p>© {new Date().getFullYear()} NXTBRN Digital. All rights reserved.</p>
-          <div className="flex gap-6">
-            <Link href="/privacy" className="hover:text-accent">
+        <div className="mt-6 flex flex-col gap-3 border-t border-line pt-5 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} NXTBRN Digital · Kuala Lumpur, Malaysia</p>
+          <div className="flex gap-5">
+            <Link href="/privacy" className="hover:text-paper">
               Privacy Policy
             </Link>
-            <Link href="/terms" className="hover:text-accent">
+            <Link href="/terms" className="hover:text-paper">
               Terms of Use
             </Link>
           </div>
-        </Container>
-      </div>
+        </div>
+      </Container>
     </footer>
   );
 }

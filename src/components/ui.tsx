@@ -87,11 +87,11 @@ export function PageHero({
   description?: string;
 }) {
   return (
-    <section className="border-b border-line pt-32 pb-16 md:pt-40 md:pb-20">
+    <section className="border-b border-line pt-28 pb-10 md:pt-40 md:pb-20">
       <Container data-reveal-stagger>
         <div>
           <Eyebrow>{eyebrow}</Eyebrow>
-          <h1 className="max-w-3xl text-4xl font-bold leading-[1.1] tracking-tight md:text-6xl">
+          <h1 className="max-w-3xl text-4xl font-light leading-[1.1] tracking-tight md:text-6xl">
             {title}
           </h1>
         </div>

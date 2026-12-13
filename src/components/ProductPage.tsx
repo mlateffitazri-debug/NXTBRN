@@ -25,7 +25,7 @@ export function ProductHero({
             <img src={product.logo} alt={`${product.name} logo`} className="h-16 w-16 rounded-2xl object-contain" />
             <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted">{product.category}</p>
           </div>
-          <h1 className="hero-fade mt-6 text-5xl font-extrabold tracking-tight md:text-7xl" style={{ animationDelay: "0.1s" }}>
+          <h1 className="hero-fade mt-6 text-5xl font-light tracking-tight md:text-7xl" style={{ animationDelay: "0.1s" }}>
             {product.name}
           </h1>
           <p className={`hero-fade mt-4 text-2xl font-semibold ${product.accent}`} style={{ animationDelay: "0.2s" }}>
@@ -63,7 +63,7 @@ export function ProductHero({
           <dl className="grid grid-cols-2 md:grid-cols-4">
             {product.stats.map((s) => (
               <div key={s.label} className="border-line py-8 pr-4 odd:border-r md:border-r md:px-6 md:first:pl-0 md:last:border-none">
-                <dt className="font-heading text-3xl font-bold">{s.value}</dt>
+                <dt className="font-heading text-3xl font-normal">{s.value}</dt>
                 <dd className="mt-1 text-xs text-muted">{s.label}</dd>
               </div>
             ))}
@@ -84,11 +84,11 @@ export function FeatureGrid({
   items: { title: string; text: string }[];
 }) {
   return (
-    <section className="py-24">
+    <section className="py-14 md:py-24">
       <Container>
         <div data-reveal className="mb-14 max-w-2xl">
           <Eyebrow>{eyebrow}</Eyebrow>
-          <h2 className="text-3xl font-bold tracking-tight md:text-5xl">{title}</h2>
+          <h2 className="text-3xl font-light tracking-tight md:text-5xl">{title}</h2>
         </div>
         <div data-reveal-stagger className="grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
           {items.map((f) => (
@@ -105,7 +105,7 @@ export function FeatureGrid({
 
 export function Gallery({ images }: { images: { src: string; alt: string }[] }) {
   return (
-    <section className="border-t border-line py-24">
+    <section className="border-t border-line py-14 md:py-24">
       <Container>
         <div data-reveal-stagger className="grid grid-cols-2 gap-4 md:grid-cols-4">
           {images.map((img) => (
@@ -136,7 +136,7 @@ export function PlanCard({
   return (
     <div className={`rounded-3xl p-8 ${highlight ? "glass-card" : "border border-line bg-surface/60"}`}>
       <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted">{name}</p>
-      <p className="mt-4 font-heading text-4xl font-bold">{price}</p>
+      <p className="mt-4 font-heading text-4xl font-normal">{price}</p>
       <p className="mt-1 text-sm text-muted">{note}</p>
       <ul className="mt-8 space-y-3">
         {items.map((i) => (
@@ -151,10 +151,10 @@ export function PlanCard({
 
 export function ProductCTA({ product, text }: { product: Product; text: string }) {
   return (
-    <section className="py-24">
+    <section className="py-14 md:py-24">
       <Container>
-        <div data-reveal className="cta-panel rounded-[2rem] border border-line px-8 py-16 text-center md:py-20">
-          <h2 className="mx-auto max-w-2xl text-3xl font-bold tracking-tight md:text-5xl">{text}</h2>
+        <div data-reveal className="cta-panel rounded-[2rem] border border-line px-6 py-10 text-center md:px-8 md:py-20">
+          <h2 className="mx-auto max-w-2xl text-3xl font-light tracking-tight md:text-5xl">{text}</h2>
           <a
             href={product.url}
             target="_blank"

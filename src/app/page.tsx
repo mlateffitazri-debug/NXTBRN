@@ -1,59 +1,30 @@
 import Link from "next/link";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Globe,
-  Smartphone,
-  Watch,
-  Layers,
-  Sparkles,
-  Workflow,
-} from "lucide-react";
-import { Button, Container, Eyebrow } from "@/components/ui";
-import { Hero3D } from "@/components/three/Scene3D";
+import { ArrowRight, ArrowUpRight, Watch, Smartphone, Globe, Sparkles } from "lucide-react";
+import { Button, Container } from "@/components/ui";
+import { DeviceShowcase } from "@/components/DeviceShowcase";
 import { PRODUCTS } from "@/lib/products";
+import { ClientWorkGrid } from "@/components/ClientWork";
 
-const STACK = [
-  "Web Apps",
-  "Mobile Apps",
-  "Garmin Connect IQ",
-  "SaaS Platforms",
-  "AI Systems",
-  "Sports Tech",
-  "Cloud & Realtime",
-  "UI / UX",
-];
-
-const CAPABILITIES = [
+const ROWS = [
   {
     icon: Watch,
     title: "Wearable & Sports Apps",
-    text: "Watch apps for Garmin Connect IQ: navigation, race timing, live tracking and training tools that work where the signal does not.",
+    text: "Garmin Connect IQ apps that work where the signal does not: offline topo navigation, relay race timing, live beacons and race screens.",
   },
   {
     icon: Smartphone,
     title: "Mobile Apps",
-    text: "Android, iOS and Progressive Web Apps built around one clear job, fast on every phone.",
+    text: "Android, iOS and Progressive Web Apps built around one clear job, fast on every phone and ready for the stores.",
   },
   {
     icon: Globe,
-    title: "Web Applications",
-    text: "Control panels, dashboards, portals and live leaderboards that update in real time.",
-  },
-  {
-    icon: Layers,
-    title: "SaaS Platforms",
-    text: "Accounts, payments, tokens and subscriptions, ready to sell from day one.",
+    title: "Web Apps & SaaS",
+    text: "Control panels, dashboards and live leaderboards, with accounts, payments and tokens ready to sell from day one.",
   },
   {
     icon: Sparkles,
-    title: "AI-Powered Systems",
-    text: "Assistants, automation and intelligent search woven into the product, not bolted on.",
-  },
-  {
-    icon: Workflow,
-    title: "Systems for Today",
-    text: "Software shaped around how people work now, replacing spreadsheets and manual steps.",
+    title: "AI & Smart Systems",
+    text: "Assistants, automation and intelligent search woven into the product: systems that fit how people work today.",
   },
 ];
 
@@ -64,139 +35,154 @@ const PROCESS = [
   { step: "04", title: "Launch & grow", text: "Store listings, payments, marketing and steady updates." },
 ];
 
+function Pill({ children }: { children: React.ReactNode }) {
+  return (
+    <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-1 font-mono text-[0.68rem] uppercase tracking-[0.18em] text-paper/80">
+      {children}
+    </span>
+  );
+}
+
 export default function Home() {
   return (
     <>
       {/* HERO */}
-      <section className="relative overflow-hidden pt-28 md:pt-32">
-        <div className="tech-grid pointer-events-none absolute inset-0 -z-10" />
-        <Container className="grid items-center gap-6 lg:grid-cols-[1.05fr_1fr]">
-          <div className="relative z-10 py-10 lg:py-24">
-            <p className="hero-fade mb-6 inline-flex items-center gap-2 rounded-full border border-line bg-surface/70 px-4 py-1.5 font-mono text-[0.7rem] uppercase tracking-[0.2em] text-muted backdrop-blur">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent" />
-              Software & Apps Studio · Kuala Lumpur
-            </p>
-            <h1 className="text-5xl font-extrabold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
-              <span className="hero-line">
-                <span className="hero-word" style={{ animationDelay: "0.05s" }}>Building</span>{" "}
-                <span className="hero-word" style={{ animationDelay: "0.15s" }}>the</span>
-              </span>
-              <br />
-              <span className="hero-line">
-                <span className="hero-word text-accent" style={{ animationDelay: "0.25s" }}>next</span>{" "}
-                <span className="hero-word" style={{ animationDelay: "0.35s" }}>apps.</span>
-              </span>
-            </h1>
-            <p className="hero-fade mt-7 max-w-lg text-lg leading-relaxed text-muted" style={{ animationDelay: "0.5s" }}>
-              NXTBRN Digital does not build ordinary software. We build apps that are different
-              from the rest, and systems that answer what people need today, starting with sport.
-            </p>
-            <div className="hero-fade mt-10 flex flex-wrap gap-4" style={{ animationDelay: "0.65s" }}>
-              <Button href="/products">
-                Explore our apps <ArrowRight className="h-4 w-4" />
-              </Button>
-              <Button href="/contact" variant="secondary">
-                Start your project
-              </Button>
-            </div>
-            <p className="hero-fade mt-10 font-mono text-xs text-muted/80" style={{ animationDelay: "0.8s" }}>
-              <span className="text-accent">$</span> nxtbrn build --next{" "}
-              <span className="caret">▍</span>
-            </p>
+      <section className="relative overflow-hidden pt-28 md:pt-44">
+        <Container className="text-center">
+          <div className="hero-fade">
+            <Pill>Software & Apps Studio · Kuala Lumpur</Pill>
           </div>
-
-          <Hero3D className="-mx-6 h-[420px] sm:h-[520px] lg:mx-0 lg:h-[640px]" />
+          <h1 className="mx-auto mt-8 max-w-5xl font-heading text-[3.4rem] font-light leading-[1.02] tracking-[-0.03em] sm:text-7xl lg:text-[6.5rem]">
+            <span className="hero-fade inline-block glow-white" style={{ animationDelay: "0.05s" }}>
+              Building the
+            </span>
+            <br />
+            <span className="hero-fade inline-block pb-2 glow-text" style={{ animationDelay: "0.2s" }}>
+              next apps.
+            </span>
+          </h1>
+          <p
+            className="hero-fade mx-auto mt-8 max-w-2xl text-lg leading-relaxed text-muted"
+            style={{ animationDelay: "0.4s" }}
+          >
+            NXTBRN Digital does not do ordinary builds. We make apps that stand apart from the rest,
+            and systems that fit what people need today, starting with sport.
+          </p>
+          <div className="hero-fade mt-10 flex flex-wrap justify-center gap-3" style={{ animationDelay: "0.55s" }}>
+            <Button href="/products" className="!rounded-xl">
+              Explore our apps <ArrowRight className="h-4 w-4" />
+            </Button>
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 px-5 py-3.5 text-sm font-semibold text-paper hover:text-accent"
+            >
+              Start a project <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+          <p className="hero-fade mt-8 text-sm text-muted" style={{ animationDelay: "0.7s" }}>
+            Live on Garmin: <span className="text-paper">PathRanger</span> ·{" "}
+            <span className="text-paper">PaceWars</span>
+          </p>
         </Container>
 
-        {/* STACK MARQUEE */}
-        <div className="relative mt-6 border-y border-line bg-surface/40 py-5 backdrop-blur">
-          <div className="marquee flex w-max gap-12 whitespace-nowrap font-mono text-sm uppercase tracking-[0.2em] text-muted">
-            {[...STACK, ...STACK].map((item, i) => (
-              <span key={i} className="flex items-center gap-12">
-                {item}
-                <span className="text-accent">✦</span>
-              </span>
-            ))}
-          </div>
+        <div className="hero-fade mt-10 md:mt-20" style={{ animationDelay: "0.8s" }}>
+          <DeviceShowcase />
         </div>
       </section>
 
-      {/* STORY TEASER */}
-      <section className="py-24 md:py-32">
-        <Container className="grid gap-14 lg:grid-cols-[1fr_1.2fr]">
-          <div data-reveal>
-            <Eyebrow>Our Story</Eyebrow>
-            <h2 className="text-4xl font-bold leading-tight tracking-tight md:text-5xl">
-              A Malaysian tech studio with a <span className="text-accent">different</span> brain.
+      {/* WHY / FEATURE ROWS */}
+      <section className="pb-14 pt-10 md:pb-24 md:pt-16 lg:pb-32">
+        <Container>
+          <div data-reveal className="mb-10 text-center md:mb-16">
+            <Pill>Why NXTBRN</Pill>
+            <h2 className="mt-6 font-heading text-4xl font-light leading-tight tracking-[-0.02em] md:text-6xl">
+              <span className="glow-white">Different apps.</span>
+              <br />
+              <span className="glow-text">Built for today.</span>
             </h2>
           </div>
-          <div data-reveal-stagger className="space-y-6 text-lg leading-relaxed text-muted">
+
+          <div className="grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+            {ROWS.map(({ icon: Icon, title, text }) => (
+              <div key={title} data-reveal className="bg-ink p-6 md:p-8">
+                <Icon className="h-6 w-6 text-accent" strokeWidth={1.4} />
+                <h3 className="mt-4 font-heading text-lg font-semibold tracking-tight md:text-xl">{title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{text}</p>
+              </div>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* STORY */}
+      <section className="py-14 md:py-24 lg:py-32">
+        <Container className="text-center">
+          <div data-reveal>
+            <Pill>Our Story</Pill>
+            <h2 className="mx-auto mt-6 max-w-3xl font-heading text-4xl font-light leading-tight tracking-[-0.02em] md:text-6xl">
+              A Malaysian tech studio with a <span className="glow-text">different brain</span>.
+            </h2>
+          </div>
+          <div data-reveal-stagger className="mx-auto mt-6 max-w-2xl space-y-4 leading-relaxed text-muted md:mt-10 md:space-y-5 md:text-lg">
             <p>
               NXTBRN Digital started in Kuala Lumpur with one idea from our founder,{" "}
-              <span className="text-paper">Lateffi Tazri</span>: the next great apps will not be
-              copies of what already exists. They will be the pieces nobody has put together yet.
+              <span className="text-paper">Lateffi Tazri</span>: the next great apps will not be copies of
+              what already exists. They will be the pieces nobody has put together yet.
             </p>
             <p>
-              That is what our logo is: a brain made of four puzzle pieces. Builders, marketers and
-              corporate communication working as one, so every product is engineered, launched and
-              explained properly.
+              That is our logo: a brain of four puzzle pieces. Builders, marketers and corporate
+              communication working as one, so every product is engineered, launched and explained
+              properly.
             </p>
-            <p>
-              Our first chapter is sport. Two Garmin apps, PathRanger and PaceWars, built in
-              Malaysia, running on wrists in the jungle, on the trail and at the start line.
-            </p>
-            <Link href="/about" className="inline-flex items-center gap-2 text-sm font-semibold text-accent hover:text-paper">
-              Read the full story <ArrowRight className="h-4 w-4" />
-            </Link>
+            <div>
+              <Link href="/about" className="inline-flex items-center gap-2 text-sm font-semibold text-paper hover:text-accent">
+                Read the full story <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
           </div>
         </Container>
       </section>
 
       {/* PRODUCTS */}
-      <section className="border-t border-line py-24 md:py-32">
+      <section className="border-t border-line py-14 md:py-24 lg:py-32">
         <Container>
-          <div data-reveal className="mb-14 flex flex-wrap items-end justify-between gap-6">
-            <div>
-              <Eyebrow>Our Apps</Eyebrow>
-              <h2 className="max-w-2xl text-4xl font-bold tracking-tight md:text-5xl">
-                Built in-house. Live on real wrists.
-              </h2>
-            </div>
-            <Button href="/products" variant="secondary">
-              All products
-            </Button>
+          <div data-reveal className="mb-8 text-center md:mb-14">
+            <Pill>In-house Apps</Pill>
+            <h2 className="mt-6 font-heading text-4xl font-light tracking-[-0.02em] md:text-6xl">
+              Built in-house. Live on real wrists.
+            </h2>
           </div>
 
-          <div data-reveal-stagger className="grid gap-6 lg:grid-cols-2">
+          <div data-reveal-stagger className="grid gap-4 md:grid-cols-2 md:gap-6">
             {PRODUCTS.map((p) => (
-              <article key={p.slug} className="glass-card group relative flex flex-col overflow-hidden rounded-3xl p-8 md:p-10">
+              <article key={p.slug} className="glass-card group relative flex flex-col overflow-hidden rounded-3xl p-6 lg:p-10">
                 <div className="flex items-center gap-4">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={p.logo} alt={`${p.name} logo`} className="h-16 w-16 rounded-2xl object-contain" />
+                  <img src={p.logo} alt={`${p.name} logo`} className="h-14 w-14 rounded-2xl object-contain" />
                   <div>
-                    <h3 className="text-2xl font-bold">{p.name}</h3>
-                    <p className="font-mono text-xs uppercase tracking-[0.15em] text-muted">{p.category}</p>
+                    <h3 className="font-heading text-2xl font-semibold">{p.name}</h3>
+                    <p className="font-mono text-[0.68rem] uppercase tracking-[0.15em] text-muted">{p.category}</p>
                   </div>
                 </div>
-                <p className={`mt-8 text-xl font-semibold ${p.accent}`}>{p.tagline}</p>
-                <p className="mt-3 leading-relaxed text-muted">{p.summary}</p>
-                <dl className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line">
+                <p className={`mt-5 text-lg font-medium lg:mt-8 lg:text-xl ${p.accent}`}>{p.tagline}</p>
+                <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted lg:mt-3 lg:line-clamp-none lg:text-base">{p.summary}</p>
+                <dl className="mt-8 hidden grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line lg:grid">
                   {p.stats.map((s) => (
-                    <div key={s.label} className="bg-ink/90 p-4">
-                      <dt className="font-heading text-2xl font-bold text-paper">{s.value}</dt>
+                    <div key={s.label} className="bg-ink p-4">
+                      <dt className="font-heading text-2xl font-normal text-paper">{s.value}</dt>
                       <dd className="mt-1 text-xs text-muted">{s.label}</dd>
                     </div>
                   ))}
                 </dl>
-                <div className="mt-8 flex flex-wrap gap-3">
-                  <Button href={`/products/${p.slug}`}>
+                <div className="mt-6 flex flex-wrap items-center gap-3 lg:mt-8">
+                  <Button href={`/products/${p.slug}`} className="!rounded-xl">
                     Discover {p.name} <ArrowRight className="h-4 w-4" />
                   </Button>
                   <a
                     href={p.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full border border-line px-6 py-3.5 text-sm font-semibold hover:border-accent hover:text-accent"
+                    className="inline-flex items-center gap-2 px-4 py-3.5 text-sm font-semibold hover:text-accent"
                   >
                     {p.urlLabel} <ArrowUpRight className="h-4 w-4" />
                   </a>
@@ -207,44 +193,43 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* CAPABILITIES */}
-      <section className="border-t border-line py-24 md:py-32">
+      {/* CLIENT WORK (kept apart from the in-house apps) */}
+      <section className="border-t border-line py-14 md:py-24 lg:py-32">
         <Container>
-          <div data-reveal className="mb-14 max-w-2xl">
-            <Eyebrow>What We Build</Eyebrow>
-            <h2 className="text-4xl font-bold tracking-tight md:text-5xl">
-              From the wrist to the cloud.
+          <div data-reveal className="mb-8 text-center md:mb-14">
+            <Pill>Client Work</Pill>
+            <h2 className="mt-6 font-heading text-4xl font-light tracking-[-0.02em] md:text-6xl">
+              Built for clients. <span className="glow-text">Made to convert.</span>
             </h2>
-            <p className="mt-5 text-lg text-muted">
-              The same team that ships our own apps builds software for clients: one stack,
-              end to end.
+            <p className="mx-auto mt-4 max-w-2xl text-muted md:mt-5 md:text-lg">
+              Beyond our own apps, we build web products for clients: lead funnels, brand sites and
+              corporate websites.
             </p>
           </div>
-          <div data-reveal-stagger className="grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
-            {CAPABILITIES.map(({ icon: Icon, title, text }) => (
-              <div key={title} className="group bg-ink p-8 transition-colors hover:bg-surface">
-                <Icon className="h-7 w-7 text-accent transition-transform group-hover:-translate-y-1" strokeWidth={1.5} />
-                <h3 className="mt-6 text-lg font-semibold">{title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{text}</p>
-              </div>
-            ))}
+          <ClientWorkGrid />
+          <div className="mt-8 text-center">
+            <Link href="/work" className="inline-flex items-center gap-2 text-sm font-semibold text-paper hover:text-accent">
+              See all client work <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
         </Container>
       </section>
 
       {/* PROCESS */}
-      <section className="border-t border-line py-24 md:py-32">
+      <section className="border-t border-line py-14 md:py-24 lg:py-32">
         <Container>
-          <div data-reveal className="mb-14">
-            <Eyebrow>How We Work</Eyebrow>
-            <h2 className="text-4xl font-bold tracking-tight md:text-5xl">Four pieces. One product.</h2>
+          <div data-reveal className="mb-8 text-center md:mb-14">
+            <Pill>How We Work</Pill>
+            <h2 className="mt-6 font-heading text-4xl font-light tracking-[-0.02em] md:text-6xl">
+              Four pieces. One product.
+            </h2>
           </div>
-          <ol data-reveal-stagger className="grid gap-6 md:grid-cols-4">
+          <ol data-reveal-stagger className="grid gap-px overflow-hidden rounded-3xl border border-line bg-line grid-cols-2 md:grid-cols-4">
             {PROCESS.map((p) => (
-              <li key={p.step} className="relative border-t-2 border-line pt-6 transition-colors hover:border-accent">
+              <li key={p.step} className="bg-ink p-5 md:p-8">
                 <span className="font-mono text-sm text-accent">{p.step}</span>
-                <h3 className="mt-3 text-lg font-semibold">{p.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{p.text}</p>
+                <h3 className="mt-3 font-heading text-base font-semibold md:mt-4 md:text-xl">{p.title}</h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-muted md:mt-2 md:text-sm">{p.text}</p>
               </li>
             ))}
           </ol>
@@ -252,19 +237,27 @@ export default function Home() {
       </section>
 
       {/* CTA */}
-      <section className="py-24 md:py-32">
-        <Container>
-          <div data-reveal className="cta-panel relative overflow-hidden rounded-[2rem] border border-line px-8 py-16 text-center md:px-16 md:py-24">
-            <h2 className="mx-auto max-w-3xl text-4xl font-bold tracking-tight md:text-6xl">
-              Have the next app in mind?
+      <section className="py-16 md:py-28 lg:py-40">
+        <Container className="text-center">
+          <div data-reveal>
+            <h2 className="mx-auto max-w-3xl font-heading text-4xl font-light leading-tight tracking-[-0.02em] md:text-6xl">
+              <span className="glow-white">Have the next app</span>
+              <br />
+              <span className="glow-text">in mind?</span>
             </h2>
             <p className="mx-auto mt-6 max-w-xl text-lg text-muted">
               Tell us the idea. We will help you find the piece that makes it different, then build it.
             </p>
-            <div className="mt-10 flex justify-center">
-              <Button href="/contact">
+            <div className="mt-10 flex flex-wrap justify-center gap-3">
+              <Button href="/contact" className="!rounded-xl">
                 Talk to NXTBRN <ArrowRight className="h-4 w-4" />
               </Button>
+              <a
+                href="mailto:hello@nxtbrn.com"
+                className="inline-flex items-center gap-2 px-5 py-3.5 text-sm font-semibold hover:text-accent"
+              >
+                hello@nxtbrn.com <ArrowRight className="h-4 w-4" />
+              </a>
             </div>
           </div>
         </Container>

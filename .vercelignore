@@ -1,0 +1,6 @@
+# Not part of the website: agent skills, notes and loose images in the root.
+/.agents
+/AGENTS.md
+/CLAUDE.md
+/*.png
+/*.jpg

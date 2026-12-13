@@ -61,11 +61,11 @@ export default function PathRangerPage() {
         ]}
       />
 
-      <section className="border-t border-line py-24">
+      <section className="border-t border-line py-14 md:py-24">
         <Container>
           <div data-reveal className="mb-12 max-w-2xl">
             <Eyebrow>Free or Pro</Eyebrow>
-            <h2 className="text-3xl font-bold tracking-tight md:text-5xl">Start free. Add topo when you need it.</h2>
+            <h2 className="text-3xl font-light tracking-tight md:text-5xl">Start free. Add topo when you need it.</h2>
           </div>
           <div data-reveal-stagger className="grid gap-6 md:grid-cols-2">
             <PlanCard

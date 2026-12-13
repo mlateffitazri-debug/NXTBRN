@@ -1,6 +1,8 @@
 @import "tailwindcss";
 
 :root {
+  /* one phone mockup width, used site-wide */
+  --phone-w: 200px;
   --color-ink: #0a0a0a;
   --color-surface: #141414;
   --color-surface-2: #1c1c1c;
@@ -18,7 +20,7 @@
   --color-accent: var(--color-accent);
   --color-muted: var(--color-muted);
   --color-line: var(--color-line);
-  --font-heading: var(--font-poppins);
+  --font-heading: var(--font-outfit);
   --font-body: var(--font-inter);
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 }
@@ -98,6 +100,34 @@ h6 {
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+/* Median-style glowing gradient headline */
+.glow-text {
+  background: linear-gradient(90deg, #fff6a3 0%, #e7ff00 32%, #8dffb4 68%, #6fe3ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 600;
+  filter: drop-shadow(0 0 14px rgba(231, 255, 0, 0.45)) drop-shadow(0 0 42px rgba(141, 255, 180, 0.25));
+}
+
+.glow-white {
+  color: #ffffff;
+  text-shadow:
+    0 0 18px rgba(255, 255, 255, 0.35),
+    0 0 48px rgba(255, 255, 255, 0.12);
+}
+
+/* Fan of app screens under the hero */
+.device-stage {
+  perspective: 1600px;
+  mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+}
+
+.device-row {
+  transform: rotateX(14deg);
+  transform-origin: 50% 0;
 }
 
 /* Modern tech surfaces */
