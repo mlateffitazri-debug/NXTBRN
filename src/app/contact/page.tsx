@@ -27,14 +27,16 @@ export default function ContactPage() {
                 <Mail className="mt-0.5 h-5 w-5 text-accent" strokeWidth={1.5} />
                 <div>
                   <p className="text-sm font-medium">Email</p>
-                  <p className="text-sm text-muted">hello@nxtbrn.digital</p>
+                  <a href="mailto:hello@nxtbrn.com" className="text-sm text-muted hover:text-accent">
+                    hello@nxtbrn.com
+                  </a>
                 </div>
               </div>
               <div className="flex items-start gap-3">
                 <MapPin className="mt-0.5 h-5 w-5 text-accent" strokeWidth={1.5} />
                 <div>
                   <p className="text-sm font-medium">Based In</p>
-                  <p className="text-sm text-muted">Malaysia</p>
+                  <p className="text-sm text-muted">Kuala Lumpur, Malaysia</p>
                 </div>
               </div>
             </div>

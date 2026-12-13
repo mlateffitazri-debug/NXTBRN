@@ -1,7 +1,7 @@
 // Brain-puzzle mark extracted from the official NXTBRNLOGO.svg (Illustrator export).
 // The original's #232323 pieces are rendered white here — the guideline's
 // primary-on-black colorway — with the neon yellow pieces kept as the accent.
-const PIECES: { d: string; tone: "base" | "accent" }[] = [
+export const PIECES: { d: string; tone: "base" | "accent" }[] = [
   {
     tone: "base",
     d: "M346.9,650c-78.5-10.6-127-61-132.1-137.1c-1.8-26.9,4.9-52.3,18.8-75.6c1.8-3,5.9-6.4,9.1-6.5 c20.5-0.6,41.1-0.3,62.9-0.3c-5,29.7,2.1,54.8,24,74.5c15.1,13.6,33.2,19.6,53.5,18.3c45.6-2.9,72.2-38.2,69-92.1H520v56.9 c0,9.9-0.1,19.8,0,29.7c0.4,25.5,19.6,36.6,42.3,24.5c23.6-12.6,49.7,1.2,50.3,26.5c0.6,26.5-25.3,41.5-49.6,29.9 c-7.5-3.6-17.4-5.5-25.3-3.9c-12.4,2.4-17.6,12.5-17.6,27.6c-0.1,40.4-0.3,80.8,0.2,121.2c0.1,9.1-2.9,14.4-10.7,18.6 c-36.1,19.6-72.7,21-108.3,0.4c-35-20.2-53.7-51.3-54.2-92.3C346.8,663.8,346.9,657.2,346.9,650",
@@ -21,7 +21,7 @@ const PIECES: { d: string; tone: "base" | "accent" }[] = [
 ];
 
 // Tight bounding box of the four mark pieces within the original 1080x1080 artboard.
-const MARK_VIEWBOX = "214.5 43.5 651.5 733.9";
+export const MARK_VIEWBOX = "214.5 43.5 651.5 733.9";
 
 export function LogoMark({ className = "h-8 w-8" }: { className?: string }) {
   return (
@@ -42,24 +42,28 @@ export function LogoMark({ className = "h-8 w-8" }: { className?: string }) {
   );
 }
 
+// Horizontal lockup: the official mark beside the official NXTBRN DIGITAL
+// wordmark (vector paths cropped from Main Folder/NXTBRNLOGO.ai).
 export function Logo({
   className = "",
   markClassName = "h-9 w-9",
+  wordmarkClassName = "h-7 w-auto",
 }: {
   className?: string;
   markClassName?: string;
+  wordmarkClassName?: string;
 }) {
   return (
-    <span className={`inline-flex items-center gap-2.5 ${className}`}>
+    <span className={`inline-flex items-center gap-3 ${className}`}>
       <LogoMark className={markClassName} />
-      <span className="flex flex-col leading-none">
-        <span className="font-heading font-bold tracking-tight text-lg text-paper">
-          NXTBRN
-        </span>
-        <span className="font-heading text-[0.55rem] tracking-[0.35em] text-accent">
-          DIGITAL
-        </span>
-      </span>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/brand/nxtbrn-wordmark-white.svg"
+        alt="NXTBRN Digital"
+        width={1310}
+        height={254}
+        className={wordmarkClassName}
+      />
     </span>
   );
 }

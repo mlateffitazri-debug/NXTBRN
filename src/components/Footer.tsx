@@ -8,12 +8,16 @@ const COMPANY = [
   { href: "/contact", label: "Contact" },
 ];
 
+const PRODUCT_LINKS = [
+  { href: "/products/pathranger", label: "PathRanger" },
+  { href: "/products/pacewars", label: "PaceWars" },
+];
+
 const SERVICES = [
+  { href: "/services#wearable", label: "Wearable & Sports Apps" },
   { href: "/services#saas", label: "SaaS Development" },
   { href: "/services#web", label: "Web Applications" },
   { href: "/services#ai", label: "AI Solutions" },
-  { href: "/services#automation", label: "Automation" },
-  { href: "/services#design", label: "Product Design" },
 ];
 
 const SOCIAL = ["LinkedIn", "Instagram", "Threads", "YouTube", "TikTok"];
@@ -21,13 +25,19 @@ const SOCIAL = ["LinkedIn", "Instagram", "Threads", "YouTube", "TikTok"];
 export function Footer() {
   return (
     <footer className="border-t border-line bg-ink">
-      <Container className="grid grid-cols-2 gap-10 py-14 md:py-16 lg:grid-cols-[1.4fr_1fr_1fr_1fr] lg:gap-12">
+      <Container className="grid grid-cols-2 gap-10 py-14 md:py-16 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1fr] lg:gap-12">
         <div className="col-span-2 lg:col-span-1">
-          <Logo />
+          <Logo wordmarkClassName="h-6 w-auto" />
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-muted">
-            Building intelligent digital products for businesses,
-            entrepreneurs and the next generation.
+            Building the next apps. A software and apps studio from
+            Kuala Lumpur, Malaysia.
           </p>
+          <a
+            href="mailto:hello@nxtbrn.com"
+            className="mt-4 inline-block text-sm font-medium text-paper hover:text-accent"
+          >
+            hello@nxtbrn.com
+          </a>
         </div>
 
         <div>
@@ -52,6 +62,21 @@ export function Footer() {
           <ul className="flex flex-col gap-3">
             {SERVICES.map((item) => (
               <li key={item.label}>
+                <Link href={item.href} className="text-sm text-muted hover:text-accent">
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <h3 className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-paper">
+            Products
+          </h3>
+          <ul className="flex flex-col gap-3">
+            {PRODUCT_LINKS.map((item) => (
+              <li key={item.href}>
                 <Link href={item.href} className="text-sm text-muted hover:text-accent">
                   {item.label}
                 </Link>

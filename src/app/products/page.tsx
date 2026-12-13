@@ -1,156 +1,72 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import { Container, Eyebrow, PageHero, Card } from "@/components/ui";
-import { LogoMark } from "@/components/Logo";
-import credoraWebAd from "../../../public/products/credora-webads.png";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { Container, PageHero } from "@/components/ui";
+import { PRODUCTS } from "@/lib/products";
 
 export const metadata: Metadata = {
   title: "Products",
   description:
-    "Beyond building solutions for clients, NXTBRN Digital also develops its own digital products.",
+    "PathRanger and PaceWars: Garmin apps built in Malaysia by NXTBRN Digital, for navigation and team race timing.",
 };
-
-const PRODUCTS: {
-  name: string;
-  tagline: string;
-  description: string;
-  focus: string[];
-  image?: { src: typeof credoraWebAd; alt: string };
-}[] = [
-  {
-    name: "CREDORA V4",
-    tagline: "Secure Offline Financial Intelligence Workstation",
-    description:
-      "CREDORA is a portable underwriting and financing simulation workstation that runs entirely offline, directly from USB — no installation, no cloud, no data left on the host machine. It goes beyond DSR calculators: its survivability-first engine evaluates not only whether an applicant qualifies for financing, but whether they can remain financially stable after the financing is granted, with every decision explained and audit-ready.",
-    focus: [
-      "Survivability-first underwriting",
-      "100% offline, USB-portable",
-      "DSR, NDI & BPA analysis",
-      "Policy-driven decisions",
-      "Stress & scenario testing",
-      "What-If simulation lab",
-      "Explainable decisions",
-      "Executive assessment reports",
-      "Encrypted local storage",
-    ],
-    image: {
-      src: credoraWebAd,
-      alt: "CREDORA — Portable Loan Simulation Tool. Secure & private, fast & efficient, no installation, 100% portable — runs directly from USB.",
-    },
-  },
-  {
-    name: "LatiHunt",
-    tagline: "Interactive Learning Made More Engaging",
-    description:
-      "LatiHunt is an interactive learning and training platform that helps children learn through visual activities, structured exercises and enjoyable digital experiences.",
-    focus: [
-      "Kindergarten",
-      "Primary school",
-      "Special education (PPKI)",
-      "Visual learning",
-      "Progress monitoring",
-      "Parent dashboard",
-      "Digital training modules",
-    ],
-  },
-  {
-    name: "Arkavium",
-    tagline: "Explore History Through Time, Place and Story",
-    description:
-      "Arkavium is an interactive history platform combining maps, timelines, knowledge graphs and AI storytelling to help people understand historical events in greater depth.",
-    focus: [
-      "Interactive timeline",
-      "Historical map",
-      "Geopolitics",
-      "Civilisation",
-      "Historical figures",
-      "Story Mode AI",
-      "Knowledge exploration",
-    ],
-  },
-];
-
-const COMING_SOON = [
-  "Business productivity",
-  "AI automation",
-  "SME management",
-  "Educational tools",
-  "Financial technology",
-  "Digital publishing",
-];
 
 export default function ProductsPage() {
   return (
     <>
       <PageHero
-        eyebrow="Our Products"
-        title="Products Built by NXTBRN"
-        description="Beyond building solutions for clients, NXTBRN Digital also develops its own digital products."
+        eyebrow="Our Apps"
+        title={
+          <>
+            Sport apps that work where <span className="text-accent">others stop</span>.
+          </>
+        }
+        description="Our first chapter is sport. Two Garmin apps, designed, built and launched by NXTBRN Digital in Kuala Lumpur."
       />
 
-      <section className="border-b border-line py-24">
-        <Container className="space-y-14">
-          {PRODUCTS.map((product) => (
-            <div
-              key={product.name}
-              data-reveal
-              className="overflow-hidden rounded-3xl border border-line bg-surface"
-            >
-              {product.image && (
-                <Image
-                  src={product.image.src}
-                  alt={product.image.alt}
-                  className="w-full border-b border-line"
-                  placeholder="blur"
-                  sizes="(min-width: 1280px) 1152px, 100vw"
-                />
-              )}
-              <div className="grid gap-10 p-7 sm:p-10 md:grid-cols-[1fr_1.4fr] md:p-14">
-              <div>
-                <LogoMark className="h-14 w-14" />
-                <h2 className="mt-6 text-3xl font-bold tracking-tight">
-                  {product.name}
-                </h2>
-                <p className="mt-2 text-sm font-semibold text-accent">
-                  {product.tagline}
-                </p>
-              </div>
-              <div>
-                <p className="leading-relaxed text-muted">{product.description}</p>
-                <Eyebrow>Key Focus</Eyebrow>
-                <ul className="grid gap-x-6 gap-y-2.5 sm:grid-cols-2 md:grid-cols-3">
-                  {product.focus.map((item) => (
-                    <li key={item} className="flex items-start gap-2 text-sm text-paper/90">
-                      <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              </div>
-            </div>
-          ))}
-        </Container>
-      </section>
-
       <section className="py-24">
-        <Container>
-          <div data-reveal>
-            <Eyebrow>Coming Soon</Eyebrow>
-            <h2 className="max-w-xl text-3xl font-bold leading-tight tracking-tight md:text-4xl">
-              More products in the pipeline.
-            </h2>
-          </div>
-          <div data-reveal-stagger className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {COMING_SOON.map((category) => (
-              <Card key={category} className="flex items-center justify-between">
-                <span className="font-medium">{category}</span>
-                <span className="rounded-full border border-line px-3 py-1 text-xs font-semibold uppercase tracking-wider text-muted">
-                  Coming Soon
-                </span>
-              </Card>
-            ))}
-          </div>
+        <Container className="space-y-8">
+          {PRODUCTS.map((p, i) => (
+            <article
+              key={p.slug}
+              data-reveal
+              className="glass-card grid items-center gap-10 overflow-hidden rounded-[2rem] p-8 md:p-12 lg:grid-cols-[1.2fr_1fr]"
+            >
+              <div className={i % 2 ? "lg:order-2" : ""}>
+                <div className="flex items-center gap-4">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={p.logo} alt={`${p.name} logo`} className="h-14 w-14 rounded-xl object-contain" />
+                  <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted">{p.category}</p>
+                </div>
+                <h2 className="mt-6 text-4xl font-bold tracking-tight md:text-5xl">{p.name}</h2>
+                <p className={`mt-3 text-xl font-semibold ${p.accent}`}>{p.tagline}</p>
+                <p className="mt-4 leading-relaxed text-muted">{p.summary}</p>
+                <div className="mt-8 flex flex-wrap gap-3">
+                  <Link
+                    href={`/products/${p.slug}`}
+                    className="inline-flex items-center gap-2 rounded-full bg-accent px-7 py-3.5 text-sm font-semibold text-ink hover:bg-white"
+                  >
+                    Discover {p.name} <ArrowRight className="h-4 w-4" />
+                  </Link>
+                  <a
+                    href={p.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full border border-line px-7 py-3.5 text-sm font-semibold hover:border-accent hover:text-accent"
+                  >
+                    {p.urlLabel} <ArrowUpRight className="h-4 w-4" />
+                  </a>
+                </div>
+              </div>
+              <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line">
+                {p.stats.map((s) => (
+                  <div key={s.label} className="bg-ink/90 p-6">
+                    <dt className="font-heading text-3xl font-bold">{s.value}</dt>
+                    <dd className="mt-1 text-xs text-muted">{s.label}</dd>
+                  </div>
+                ))}
+              </dl>
+            </article>
+          ))}
         </Container>
       </section>
     </>

@@ -21,12 +21,12 @@ export function Navbar() {
     <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-ink/80 backdrop-blur-md">
       <Container className="flex h-20 items-center justify-between">
         <Link href="/" onClick={() => setOpen(false)}>
-          <Logo />
+          <Logo markClassName="h-8 w-8" wordmarkClassName="h-6 w-auto" />
         </Link>
 
         <nav className="hidden items-center gap-9 md:flex">
           {LINKS.map((link) => {
-            const active = pathname === link.href;
+            const active = pathname === link.href || pathname.startsWith(link.href + "/");
             return (
               <Link
                 key={link.href}

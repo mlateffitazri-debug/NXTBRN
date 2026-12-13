@@ -6,6 +6,7 @@ import {
   Sparkles,
   Workflow,
   Palette,
+  Watch,
   Compass,
   RefreshCw,
 } from "lucide-react";
@@ -81,9 +82,25 @@ const SERVICES = [
     ],
   },
   {
+    id: "wearable",
+    icon: Watch,
+    letter: "D",
+    title: "Wearable & Sports Apps",
+    description:
+      "We build watch apps for Garmin Connect IQ, the same way we built PathRanger and PaceWars: offline-first, battery-aware and tested in the field.",
+    examples: [
+      "Offline navigation",
+      "Race and event timing",
+      "Live tracking and beacons",
+      "Training and pace tools",
+      "Team and club apps",
+      "Companion web panels",
+    ],
+  },
+  {
     id: "ai",
     icon: Sparkles,
-    letter: "D",
+    letter: "E",
     title: "AI-Powered Solutions",
     description:
       "We help businesses use artificial intelligence to improve efficiency, user experience and decision-making.",
@@ -102,7 +119,7 @@ const SERVICES = [
   {
     id: "automation",
     icon: Workflow,
-    letter: "E",
+    letter: "F",
     title: "Business Automation",
     description:
       "We automate manual and repetitive processes so teams can save time and reduce errors.",
@@ -120,7 +137,7 @@ const SERVICES = [
   {
     id: "design",
     icon: Palette,
-    letter: "F",
+    letter: "G",
     title: "UI/UX Design",
     description:
       "We build digital experiences that are easy to use, consistent and aligned with user needs.",
@@ -138,7 +155,7 @@ const SERVICES = [
   {
     id: "strategy",
     icon: Compass,
-    letter: "G",
+    letter: "H",
     title: "Product Strategy",
     description:
       "We help clients determine what product should be built before development begins.",
@@ -156,7 +173,7 @@ const SERVICES = [
   {
     id: "transformation",
     icon: RefreshCw,
-    letter: "H",
+    letter: "I",
     title: "Digital Transformation",
     description:
       "We help organisations replace manual processes, spreadsheets or legacy systems with modern digital platforms.",

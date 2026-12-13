@@ -14,7 +14,7 @@ const PROJECT_TYPES = [
   "Other",
 ];
 
-const CONTACT_EMAIL = "hello@nxtbrn.digital";
+const CONTACT_EMAIL = "hello@nxtbrn.com";
 
 const inputClass =
   "w-full rounded-xl border border-line bg-surface px-4 py-3 text-sm text-paper placeholder:text-muted focus:border-accent focus:outline-none";

@@ -1,206 +1,165 @@
 import type { Metadata } from "next";
-import { Rocket, Target as TargetIcon, Zap } from "lucide-react";
-import { Container, Eyebrow, PageHero, Card } from "@/components/ui";
+import { ArrowRight, Code2, Megaphone, MessagesSquare, MapPin } from "lucide-react";
+import { Button, Container, Eyebrow, PageHero } from "@/components/ui";
 import { LogoMark } from "@/components/Logo";
 
 export const metadata: Metadata = {
   title: "About",
   description:
-    "NXTBRN Digital is a technology company focused on digital product development, combining strategy, design, software engineering and AI.",
+    "The story of NXTBRN Digital: a software and apps studio from Kuala Lumpur, founded by Lateffi Tazri, building the next apps, starting with sport.",
 };
 
-const MISSION = [
+const CHAPTERS = [
   {
-    title: "Build Meaningful Products",
-    description:
-      "Build digital products that solve real problems and deliver value to users.",
+    no: "01",
+    title: "The spark",
+    text: "NXTBRN Digital began in Kuala Lumpur with founder Lateffi Tazri and a simple frustration: too many apps are built the same way, solving the same problems in the same order. The question was never “how do we build another app?” but “what is the app nobody has built yet?”",
   },
   {
-    title: "Make Technology Accessible",
-    description:
-      "Help more entrepreneurs and businesses use technology more easily and effectively.",
+    no: "02",
+    title: "The name",
+    text: "NXTBRN reads as Next Brain. It is a promise to think one step ahead: to build apps that are different from the rest, and systems that serve what people actually need today rather than what was needed ten years ago.",
   },
   {
-    title: "Innovate With AI",
-    description:
-      "Integrate AI and automation to build systems that are smarter, faster and more efficient.",
+    no: "03",
+    title: "The first arena: sport",
+    text: "Our first products went where phones fail and the stakes are real. PathRanger brings offline topographic navigation to Garmin watches for jungle, ridge and ultra trail. PaceWars turns those same watches into a full relay and ekiden race system, so anyone can host a real race.",
   },
   {
-    title: "Design For People",
-    description:
-      "Create digital experiences that are easy to understand, user-friendly and inclusive.",
-  },
-  {
-    title: "Grow Sustainable Products",
-    description:
-      "Build products that are scalable, sustainable and have long-term growth potential.",
+    no: "04",
+    title: "What comes next",
+    text: "Sport taught us to build for the hardest conditions: no signal, small screens, tired hands, live results. That standard now goes into every app and system we build, for our own brand and for our clients.",
   },
 ];
 
-const VALUES = [
+const TEAM = [
   {
-    title: "Think Beyond",
-    description:
-      "We don't just look at the current state. We think about what can be built for the future.",
+    icon: Code2,
+    title: "Builders",
+    text: "Engineers who design, code and field-test across watch, mobile, web and cloud.",
   },
   {
-    title: "Solve Real Problems",
-    description:
-      "Technology must solve problems, not just add features.",
+    icon: Megaphone,
+    title: "Marketers",
+    text: "The people who take each product to its users, from store listing to race day.",
   },
   {
-    title: "User First",
-    description:
-      "Every product decision must consider the needs and experience of the user.",
-  },
-  {
-    title: "Build With Purpose",
-    description:
-      "Every product must have a clear purpose, value and impact.",
-  },
-  {
-    title: "Move Fast, Build Right",
-    description:
-      "We move fast without compromising on quality, security and scalability.",
-  },
-  {
-    title: "Continuous Improvement",
-    description:
-      "A good product is never truly finished. It is constantly tested, refined and expanded.",
+    icon: MessagesSquare,
+    title: "Corporate Communication",
+    text: "Clear, honest communication with partners, clients and the community.",
   },
 ];
-
-const LOGO_PIECES = ["Idea", "Technology", "Creativity", "Strategy", "Collaboration", "Problem Solving"];
 
 export default function AboutPage() {
   return (
     <>
       <PageHero
-        eyebrow="About NXTBRN Digital"
-        title="We Are Building The Next Generation of Digital Products"
-        description="NXTBRN Digital is a technology company focused on digital product development and modern business solutions. We believe good technology isn't just about looking attractive — it must solve problems, simplify processes and deliver measurable value to users."
+        eyebrow="Our Story"
+        title={
+          <>
+            Building the <span className="text-accent">next</span> apps, from Kuala Lumpur.
+          </>
+        }
+        description="NXTBRN Digital is a Malaysian software and apps studio. We do not do ordinary builds: we make apps that stand apart, and systems that fit what people need right now."
       />
 
-      <section className="border-b border-line py-24">
-        <Container
-          data-reveal-stagger
-          className="max-w-3xl space-y-6 text-lg leading-relaxed text-muted"
-        >
-          <p>
-            We work with entrepreneurs, startups, SMEs and organisations to
-            plan, design and develop digital products from idea through to
-            launch.
-          </p>
-          <p>
-            Our approach combines business strategy, user experience,
-            software development, data and AI technology. Every product is
-            built with attention to usability, performance, security,
-            scalability and long-term growth.
-          </p>
-          <p>
-            Beyond building solutions for clients, NXTBRN Digital also builds
-            and manages its own technology products in education,
-            productivity, business and digital knowledge.
-          </p>
-        </Container>
-      </section>
-
-      {/* Meaning of NXTBRN */}
-      <section className="border-b border-line py-24">
-        <Container className="grid gap-14 md:grid-cols-2 md:items-center">
-          <div data-reveal>
-            <Eyebrow>The Meaning Behind NXTBRN</Eyebrow>
-            <h2 className="text-3xl font-bold leading-tight tracking-tight md:text-4xl">
-              Next Brain
-            </h2>
-            <p className="mt-6 leading-relaxed text-muted">
-              NXTBRN comes from the words <span className="text-paper">Next Brain</span>.
-              &ldquo;Next&rdquo; represents the future, progress and the next
-              generation of technology. &ldquo;Brain&rdquo; represents ideas,
-              creativity, intelligence and problem-solving. Together, they
-              describe our vision of using thinking, design and technology
-              to create smarter digital solutions.
-            </p>
-
-            <h3 className="mt-10 text-xl font-semibold">The Meaning of Our Logo</h3>
-            <p className="mt-3 leading-relaxed text-muted">
-              Our logo is a puzzle shaped like a brain. Each puzzle piece
-              represents:
-            </p>
-            <ul className="mt-4 grid grid-cols-2 gap-3 text-sm text-paper/90">
-              {LOGO_PIECES.map((item) => (
-                <li key={item} className="flex items-center gap-2">
-                  <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <p className="mt-4 leading-relaxed text-muted">
-              Combined, they form one complete system. Neon yellow represents
-              energy, innovation, courage and new thinking. Black and white
-              represent professionalism, clarity, confidence and a modern
-              identity.
-            </p>
-          </div>
-          <div
-            data-reveal
-            className="flex items-center justify-center rounded-3xl border border-line bg-surface p-10 sm:p-16"
-          >
-            <LogoMark className="h-32 w-32 sm:h-48 sm:w-48" />
-          </div>
-        </Container>
-      </section>
-
-      {/* Vision & Mission */}
-      <section className="border-b border-line py-24">
-        <Container className="grid gap-14 md:grid-cols-2">
-          <div data-reveal>
-            <Eyebrow>Our Vision</Eyebrow>
-            <TargetIcon className="mt-4 h-8 w-8 text-accent" strokeWidth={1.5} />
-            <p className="mt-6 text-2xl font-semibold leading-snug tracking-tight">
-              To become a leading digital product company that creates
-              intelligent technology with meaningful impact.
-            </p>
-          </div>
-          <div data-reveal>
-            <Eyebrow>Our Mission</Eyebrow>
-            <Rocket className="mt-4 h-8 w-8 text-accent" strokeWidth={1.5} />
-            <ul className="mt-6 space-y-5">
-              {MISSION.map((item, i) => (
-                <li key={item.title}>
-                  <p className="font-semibold">
-                    {i + 1}. {item.title}
-                  </p>
-                  <p className="mt-1 text-sm leading-relaxed text-muted">
-                    {item.description}
-                  </p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </Container>
-      </section>
-
-      {/* Core values */}
+      {/* LOGO STORY */}
       <section className="py-24">
-        <Container>
-          <div data-reveal>
-            <Eyebrow>Core Values</Eyebrow>
-            <h2 className="max-w-2xl text-3xl font-bold leading-tight tracking-tight md:text-4xl">
-              What guides how we build.
+        <Container className="grid items-center gap-16 lg:grid-cols-2">
+          <div data-reveal className="glass-card relative mx-auto flex aspect-square w-full max-w-md items-center justify-center rounded-[2rem] p-12">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/brand/nxtbrn-logo-white.svg"
+              alt="NXTBRN Digital official logo"
+              className="h-full w-full object-contain"
+            />
+          </div>
+          <div data-reveal-stagger>
+            <Eyebrow>The Logo</Eyebrow>
+            <h2 className="text-3xl font-bold tracking-tight md:text-4xl">
+              A brain made of four pieces.
             </h2>
+            <p className="mt-6 text-lg leading-relaxed text-muted">
+              Our mark is a brain built from four interlocking puzzle pieces, two in white and two in
+              our signature neon. Every product we ship is the same: an idea, a design, the
+              engineering and the launch, locked together until they work as one.
+            </p>
+            <p className="mt-4 text-lg leading-relaxed text-muted">
+              The neon is the part that is <span className="text-accent">next</span>: the piece
+              that makes an app different from everything else on the store.
+            </p>
           </div>
-          <div data-reveal-stagger className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {VALUES.map((value) => (
-              <Card key={value.title}>
-                <Zap className="h-6 w-6 text-accent" strokeWidth={1.5} />
-                <h3 className="mt-5 text-lg font-semibold">{value.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">
-                  {value.description}
-                </p>
-              </Card>
+        </Container>
+      </section>
+
+      {/* CHAPTERS */}
+      <section className="border-t border-line py-24">
+        <Container>
+          <div data-reveal className="mb-16">
+            <Eyebrow>Chapters</Eyebrow>
+            <h2 className="text-3xl font-bold tracking-tight md:text-5xl">How NXTBRN came to be</h2>
+          </div>
+          <ol className="relative space-y-14 border-l border-line pl-8 md:pl-14">
+            {CHAPTERS.map((c) => (
+              <li key={c.no} data-reveal className="relative">
+                <span className="absolute -left-[2.6rem] top-1 flex h-5 w-5 items-center justify-center rounded-full border border-accent bg-ink md:-left-[4.15rem]">
+                  <span className="h-2 w-2 rounded-full bg-accent" />
+                </span>
+                <span className="font-mono text-sm text-accent">{c.no}</span>
+                <h3 className="mt-2 text-2xl font-semibold">{c.title}</h3>
+                <p className="mt-3 max-w-3xl text-lg leading-relaxed text-muted">{c.text}</p>
+              </li>
             ))}
+          </ol>
+        </Container>
+      </section>
+
+      {/* FOUNDER & TEAM */}
+      <section className="border-t border-line py-24">
+        <Container className="grid gap-16 lg:grid-cols-[1fr_1.4fr]">
+          <div data-reveal>
+            <Eyebrow>The People</Eyebrow>
+            <div className="glass-card rounded-3xl p-8">
+              <LogoMark className="h-10 w-10" />
+              <p className="mt-6 font-mono text-xs uppercase tracking-[0.2em] text-muted">Founder</p>
+              <h3 className="mt-2 text-3xl font-bold">Lateffi Tazri</h3>
+              <p className="mt-4 leading-relaxed text-muted">
+                Founded NXTBRN Digital to build the apps that did not exist yet: different, practical
+                and made for the real world.
+              </p>
+              <p className="mt-6 flex items-center gap-2 text-sm text-paper/80">
+                <MapPin className="h-4 w-4 text-accent" /> Kuala Lumpur, Malaysia
+              </p>
+            </div>
           </div>
+          <div>
+            <h3 data-reveal className="text-2xl font-semibold">Backed by a team that covers every piece</h3>
+            <div data-reveal-stagger className="mt-8 grid gap-4 sm:grid-cols-3">
+              {TEAM.map(({ icon: Icon, title, text }) => (
+                <div key={title} className="rounded-2xl border border-line bg-surface/70 p-6">
+                  <Icon className="h-6 w-6 text-accent" strokeWidth={1.5} />
+                  <h4 className="mt-4 font-semibold">{title}</h4>
+                  <p className="mt-2 text-sm leading-relaxed text-muted">{text}</p>
+                </div>
+              ))}
+            </div>
+            <div data-reveal className="mt-10 rounded-2xl border border-line bg-surface p-8">
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">Mission</p>
+              <p className="mt-3 text-2xl font-semibold leading-snug">
+                Building the next apps: not ordinary builds, but apps that are different from the
+                rest, and systems that help with what people need today.
+              </p>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      <section className="pb-28">
+        <Container className="flex flex-wrap items-center justify-between gap-6 border-t border-line pt-16">
+          <h2 className="text-2xl font-bold md:text-3xl">See what we have built so far.</h2>
+          <Button href="/products">
+            Our apps <ArrowRight className="h-4 w-4" />
+          </Button>
         </Container>
       </section>
     </>
