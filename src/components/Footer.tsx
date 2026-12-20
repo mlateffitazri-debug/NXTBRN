@@ -14,6 +14,7 @@ const NAV: { label: string; href?: string; items?: Item[] }[] = [
       { href: "https://pathranger.nxtbrn.com", label: "PathRanger" },
       { href: "https://pacewars.app", label: "PaceWars" },
       { href: "/products", label: "NavalRanger" },
+      { href: "/products", label: "AeroRadar" },
     ],
   },
   {

@@ -1,9 +1,9 @@
 // The NXTBRN Digital product line. Facts are taken from each product's own
 // live site (pathranger.nxtbrn.com, pacewars.app) or, for NavalRanger, its
-// Connect IQ store listing (1.1.0 beta).
+// Connect IQ store listing (1.1.0 beta). AeroRadar: its store listing (1.0.0).
 
 export type Product = {
-  slug: "pathranger" | "pacewars" | "navalranger";
+  slug: "pathranger" | "pacewars" | "navalranger" | "aeroradar";
   name: string;
   tagline: string;
   category: string;
@@ -71,6 +71,24 @@ export const PRODUCTS: Product[] = [
       { value: "<0.01′", label: "almanac accuracy, computed on watch" },
       { value: "100%", label: "offline · GPS only a helper" },
       { value: "36", label: "Garmin watch models" },
+    ],
+  },
+  {
+    slug: "aeroradar",
+    name: "AeroRadar",
+    tagline: "See every plane overhead. Live on your wrist.",
+    category: "Live aircraft radar · Garmin Connect IQ",
+    summary:
+      "AeroRadar turns a Garmin watch into a nearby-aircraft radar. A green sweep tags every plane and helicopter with callsign and flight level. Pick one to see its route, altitude, speed, where to look up in the sky and when it passes closest. Powered by open ADS-B data through your phone.",
+    urlLabel: "Coming soon · Connect IQ",
+    logo: "/products/aeroradar/logo.webp",
+    image: "/products/aeroradar/watch-radar.webp",
+    accent: "text-green-400",
+    stats: [
+      { value: "1–50 km", label: "auto-zoom radar range" },
+      { value: "5 s", label: "live ADS-B refresh" },
+      { value: "4", label: "screens: radar, route, cockpit, compass" },
+      { value: "3 days", label: "free trial, then RM49 / month" },
     ],
   },
 ];

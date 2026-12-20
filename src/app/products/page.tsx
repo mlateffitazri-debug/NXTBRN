@@ -6,7 +6,7 @@ import { PRODUCTS } from "@/lib/products";
 export const metadata: Metadata = {
   title: "Apps",
   description:
-    "PathRanger, PaceWars and NavalRanger: Garmin apps built in Malaysia by NXTBRN Digital, for land navigation, team race timing and celestial navigation at sea.",
+    "PathRanger, PaceWars, NavalRanger and AeroRadar: Garmin apps built in Malaysia by NXTBRN Digital, for land navigation, team race timing, celestial navigation and live aircraft tracking.",
 };
 
 export default function ProductsPage() {
@@ -28,7 +28,7 @@ export default function ProductsPage() {
             <article
               key={p.slug}
               data-reveal
-              className="glass-card grid items-center gap-6 overflow-hidden rounded-[2rem] p-6 md:grid-cols-[1.3fr_auto] md:gap-10 md:p-10"
+              className={`glass-card grid items-center gap-6 overflow-hidden rounded-[2rem] p-6 md:gap-10 md:p-10 ${i % 2 ? "md:grid-cols-[auto_1.3fr]" : "md:grid-cols-[1.3fr_auto]"}`}
             >
               <div className={i % 2 ? "md:order-2" : ""}>
                 <div className="flex items-center gap-3">
